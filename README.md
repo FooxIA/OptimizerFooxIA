@@ -30,4 +30,6 @@ La app guarda el catálogo y los proyectos en el navegador que estés usando. En
 
 ## Licencia y código fuente
 
-OptimizerFooxIA se distribuye gratis con el código fuente disponible para fines no comerciales. Se permite usarlo, modificarlo y compartirlo gratuitamente según la [licencia](LICENSE). La reventa del programa y el cobro por acceder a él están prohibidos. Los [archivos fuente editables](OptimizerFooxIA-fuentes.zip) se pueden descargar por separado.
+Los talleres de carpintería, fabricación de muebles y corte de tableros pueden usar OptimizerFooxIA gratis para cotizar y preparar trabajos pagados. Pueden cobrar por sus trabajos y entregar a sus clientes los presupuestos, listas y planos que genere la app.
+
+Vender o revender la aplicación, su código o versiones modificadas, o cobrar por descargarla, acceder a ella o usarla, requiere autorización escrita de FooxIA. La [licencia de uso gratuito](LICENSE) también permite compartir copias gratis bajo sus condiciones. Los [archivos fuente editables](OptimizerFooxIA-fuentes.zip) se pueden descargar por separado.
