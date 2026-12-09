@@ -2,9 +2,9 @@
 
 Herramienta gratuita de FooxIA para optimizar cortes de tableros de melamina y preparar presupuestos en soles.
 
-**[Descargar OptimizerFooxIA](https://github.com/FooxIA/OptimizerFooxIA/raw/refs/heads/main/OptimizerFooxIA.zip)**
+**[Abrir OptimizerFooxIA en el navegador](https://fooxia.github.io/OptimizerFooxIA/)** · **[Descargar OptimizerFooxIA](https://github.com/FooxIA/OptimizerFooxIA/raw/refs/heads/main/OptimizerFooxIA.zip)**
 
-1. Descomprime el ZIP, guarda el archivo `OptimizerFooxIA.html` y ábrelo con doble clic en Chrome o Edge.
+1. Abre la versión web. Si prefieres trabajar sin conexión, descomprime el ZIP y abre `OptimizerFooxIA.html` en tu navegador.
 2. Importa un despiece de Sistema Matriz, OpenCutList o Excel. Configura las medidas de los tableros y pulsa **Optimizar cortes**.
 3. Exporta la lista de piezas, los planos o el presupuesto. Para obtener un PDF, selecciona **Guardar como PDF** en el diálogo de impresión del navegador.
 
@@ -22,7 +22,7 @@ Puedes sacar la lista de materiales y piezas sola, con los planos o imprimir sol
 
 ## Datos del taller
 
-La app funciona localmente. En **Mis proyectos** puedes abrir o eliminar trabajos guardados. Conserva el catálogo y los proyectos en el navegador. Usa **Guardar catálogo** y **Guardar copia** para llevarlos a otro equipo o respaldarlos.
+La app guarda el catálogo y los proyectos en el navegador que estés usando. En **Mis proyectos** puedes abrir o eliminar trabajos guardados. Si pasas del HTML descargado a la versión web, usa **Guardar catálogo** y **Guardar copia** en la versión anterior para importar tus datos en la nueva. También puedes usar estas copias como respaldo.
 
 ## Apoya el proyecto
 
