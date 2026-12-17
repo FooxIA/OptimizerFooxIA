@@ -1,16 +1,42 @@
-# OptimizerFooxIA
+# OptimizerFooxIA v1.1.0
 
 Herramienta gratuita de FooxIA para optimizar cortes de tableros de melamina y preparar presupuestos en soles.
 
 **[Abrir OptimizerFooxIA en el navegador](https://fooxia.github.io/OptimizerFooxIA/)** · **[Descargar OptimizerFooxIA](https://github.com/FooxIA/OptimizerFooxIA/raw/refs/heads/main/OptimizerFooxIA.zip)**
 
 1. Abre la versión web. Si prefieres trabajar sin conexión, descomprime el ZIP y abre `OptimizerFooxIA.html` en tu navegador.
-2. Importa un despiece de Sistema Matriz, OpenCutList o Excel. Configura las medidas de los tableros y pulsa **Optimizar cortes**.
+2. Importa un despiece de Sistema Matriz (XML o Excel), OpenCutList o Excel. También puedes arrastrar el archivo a la app. Configura las medidas de los tableros y pulsa **Optimizar cortes**.
 3. Exporta la lista de piezas, los planos o el presupuesto. Para obtener un PDF, selecciona **Guardar como PDF** en el diálogo de impresión del navegador.
+
+[Ver versiones y notas de publicación](https://github.com/FooxIA/OptimizerFooxIA/releases)
+
+## Despiece, materiales y personal
+
+- Edita las celdas directamente en **Despiece**. Pulsa un encabezado para alternar el orden. La casilla **Girar** permite el giro cuando la veta lo admite. En **Detalles** puedes fijar la orientación.
+- En **Tableros → Unificar materiales**, marca primero el tablero que conservará el precio, las medidas, la veta y el stock. Después marca los materiales equivalentes del mismo grosor. La app conserva los nombres alternativos para próximas importaciones.
+- En **Presupuesto → Personal del proyecto**, añade el pago diario y los días de cada ayudante. El nombre es opcional. Movilidad y alimentación figuran en el detalle cuando tienen un importe mayor que cero.
+
+## Tableros y trabajos del taller
+
+Las medidas sugeridas son **2440 × 2150 mm** para los tableros de 18 mm y **2440 × 1830 mm** para el Fibroplus de 3 mm. Puedes cambiarlas según tu proveedor.
+
+El despiece de Excel de Sistema Matriz conserva el **Ranurado** y el **Abisagrado** en campos separados. Pueden editarse junto con las observaciones y aparecen en el PDF. Si el XML que exporta Sistema Matriz carece de estos campos, usa el Excel para conservar los mecanizados.
+
+## Cotización para el cliente
+
+En **Presupuesto → PDF para cliente**, puedes completar los datos de la empresa y, si quieres, indicar el cliente, la descripción y la vigencia. El documento muestra el proyecto y el precio total. Usa **PDF interno** para consultar el detalle de costos del taller.
+
+La ganancia se aplica al subtotal de tableros, cantos e insumos. El personal, la movilidad y la alimentación se suman al precio como costos.
+
+## XML de Sistema Matriz
+
+El importador usa el largo y el ancho de corte del XML tal como vienen. Los cantos se conservan por lado. Elige el XML con **Importar XML, CSV o Excel** o arrástralo al navegador.
+
+En Windows, instala la versión web desde Chrome o Edge y elige **OptimizerFooxIA** en **Abrir con** para un XML. Si Sistema Matriz abre el archivo con la asociación de Windows, puede usar esa misma aplicación. Si pide una ruta a un ejecutable propio, abre el XML desde OptimizerFooxIA.
 
 ## Media plancha
 
-En **Plano de corte**, elige un tablero y pulsa **Convertir a media plancha**. Confirma el largo, el ancho y el precio reales del proveedor. El programa reacomoda las mismas piezas y conserva el formato original si no encuentra un corte válido de guillotina.
+En **Plano de corte**, elige un tablero y pulsa **Convertir a media plancha**. La primera sugerencia usa la mitad del precio del tablero completo. Puedes editar las medidas y el precio según tu proveedor. El programa reacomoda las mismas piezas y conserva el formato original si no encuentra un corte válido de guillotina.
 
 Los cortes son de guillotina libre, con secuencia por tablero o retazo. Las guías y límites de cada máquina se revisan en el centro de corte.
 
