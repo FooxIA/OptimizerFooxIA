@@ -1,4 +1,4 @@
-# OptimizerFooxIA v1.1.0
+# OptimizerFooxIA v1.2.0
 
 Herramienta gratuita de FooxIA para optimizar cortes de tableros de melamina y preparar presupuestos en soles.
 
@@ -33,6 +33,20 @@ La ganancia se aplica al subtotal de tableros, cantos e insumos. El personal, la
 El importador usa el largo y el ancho de corte del XML tal como vienen. Los cantos se conservan por lado. Elige el XML con **Importar XML, CSV o Excel** o arrástralo al navegador.
 
 En Windows, instala la versión web desde Chrome o Edge y elige **OptimizerFooxIA** en **Abrir con** para un XML. Si Sistema Matriz abre el archivo con la asociación de Windows, puede usar esa misma aplicación. Si pide una ruta a un ejecutable propio, abre el XML desde OptimizerFooxIA.
+
+## Acomodos y veta
+
+Pulsa **Optimizar cortes** para ver el primer plan. Si se encuentran otras distribuciones con las mismas piezas pendientes y la misma cantidad y formato de tableros, usa **Ver otro acomodo** o los botones del plano para comparar. Al cambiar de acomodo también cambia el plano que se exportará.
+
+En **Tableros**, indica si la veta corre por el largo o por el ancho. En **Editar pieza**, indica si la veta debe correr por el largo o por el ancho de la pieza, o si quieres fijar su orientación en el plano. **Girar** permite que el motor pruebe 90° cuando la veta lo admite. Para pedir un giro específico, selecciona la pieza en el plano y pulsa **Girar 90° y reacomodar**. Cuando el material tiene media plancha y el giro no cabe en el tablero actual, se busca un acomodo entre todas sus planchas con las medidas y los precios ya configurados. Si la pieza cambia de plancha, el plano abre ese tablero y la deja seleccionada.
+
+Antes de ofrecer un acomodo, el motor intenta eliminar los tableros menos ocupados. Aplica el cambio únicamente cuando todas las piezas siguen colocadas con cortes válidos.
+
+## Reacomodar el plano
+
+En **Plano de corte**, elige un tablero y pulsa **Reacomodar**. El motor explora otras distribuciones en todas las planchas de ese material, incluidas las medias planchas. Conserva los formatos, las cantidades y los precios. Prueba distintos órdenes de colocación, cortes de guillotina y los giros permitidos por la veta y las orientaciones fijadas.
+
+Cada búsqueda da prioridad a un retazo rectangular grande y también puede mostrar una distribución distinta con un retazo igual o menor. Compara sus medidas y usa **Deshacer reacomodo** para recuperar el plano anterior. Pulsa **Reacomodar** otra vez para buscar más variantes. Si la búsqueda no encuentra una distribución nueva, se conserva el plano actual.
 
 ## Media plancha
 

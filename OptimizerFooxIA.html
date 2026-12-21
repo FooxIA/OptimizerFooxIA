@@ -210,6 +210,9 @@ dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 30px);padding
   .client-quote .client-quote-validity { margin: 5mm 0 0; color: #4d6070; font-size: 9pt; }
 }
 
+.piece-orientation { display:block; margin-top:3px; white-space:normal; line-height:1.25; }
+.plan-variants { background:#f2faf8; }
+
 </style>
 <script>
 if (location.protocol === 'https:' || location.protocol === 'http:') {
@@ -251,7 +254,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
   </div>
 </main>
 <footer class="site-footer">
-  <div><strong>OptimizerFooxIA <span>v1.1.0</span></strong><p>Uso gratuito, incluso para trabajos pagados del taller. Vender la app o sus versiones modificadas, o cobrar por usarlas, requiere autorización de FooxIA.</p></div>
+  <div><strong>OptimizerFooxIA <span>v1.2.0</span></strong><p>Uso gratuito, incluso para trabajos pagados del taller. Vender la app o sus versiones modificadas, o cobrar por usarlas, requiere autorización de FooxIA.</p></div>
 </footer>
 <dialog id="dialog"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -486,50 +489,60 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
    limitations under the License.
  -->
 <script type="module">
+
 const EPS = 1e-7;
 const edgeKeys = ['L1', 'L2', 'A1', 'A2'];
 
 function orientations(piece, material) {
-  if (piece.grain !== 'auto') return [piece.grain === 'width'];
-  if (material.grain !== 'none') return [material.grain === 'width'];
+  if (piece.grain === 'length' || piece.grain === 'width') return [piece.grain === 'width'];
+  const boardAcross = material.grain === 'width';
+  if (piece.grain === 'piece-length' || piece.grain === 'piece-width') {
+    return [boardAcross !== (piece.grain === 'piece-width')];
+  }
+  if (material.grain === 'length' || boardAcross) return [boardAcross];
   return piece.allowRotation === false || piece.length === piece.width ? [false] : [false, true];
 }
 
+function cutSpace(rect, axis, size, kerf) {
+  const span = axis === 'x' ? rect.w : rect.h;
+  if (span - size <= EPS) return [rect, null, null];
+  const isX = axis === 'x';
+  const keep = { ...rect, [isX ? 'w' : 'h']: size };
+  const offset = size + kerf;
+  const scrap = span - offset > EPS
+    ? { ...rect, [axis]: rect[axis] + offset, [isX ? 'w' : 'h']: span - offset }
+    : null;
+  return [keep, scrap, {
+    axis, at: rect[axis] + size, from: rect[isX ? 'y' : 'x'],
+    to: rect[isX ? 'y' : 'x'] + rect[isX ? 'h' : 'w'],
+    band: Math.min(kerf, span - size), size, source: { ...rect }
+  }];
+}
+
 function divide(space, width, height, kerf, verticalFirst) {
-  function cut(rect, axis, size) {
-    const span = axis === 'x' ? rect.w : rect.h;
-    if (span - size <= EPS) return [rect, null, null];
-    const isX = axis === 'x';
-    const keep = { ...rect, [isX ? 'w' : 'h']: size };
-    const offset = size + kerf;
-    const scrap = span - offset > EPS
-      ? { ...rect, [axis]: rect[axis] + offset, [isX ? 'w' : 'h']: span - offset }
-      : null;
-    return [keep, scrap, {
-      axis, at: rect[axis] + size, from: rect[isX ? 'y' : 'x'],
-      to: rect[isX ? 'y' : 'x'] + rect[isX ? 'h' : 'w'],
-      band: Math.min(kerf, span - size), size, source: { ...rect }
-    }];
-  }
-  const [strip, outer, first] = cut(space, verticalFirst ? 'x' : 'y', verticalFirst ? width : height);
-  const [rect, inner, second] = cut(strip, verticalFirst ? 'y' : 'x', verticalFirst ? height : width);
+  const [strip, outer, first] = cutSpace(space, verticalFirst ? 'x' : 'y', verticalFirst ? width : height, kerf);
+  const [rect, inner, second] = cutSpace(strip, verticalFirst ? 'y' : 'x', verticalFirst ? height : width, kerf);
   return { rect, spaces: [outer, inner].filter(Boolean), cuts: [first, second].filter(Boolean) };
 }
 
 const area = r => r.w * r.h;
 const less = (a, b) => a.some((v, i) => v < b[i] - EPS && a.slice(0, i).every((x, j) => Math.abs(x - b[j]) < EPS));
 
-function layout(items, material, settings, rotation, order, rule, bias) {
-  const boards = [], missing = [];
+const usableSpace = (material, trim) => ({x:trim,y:trim,w:material.length - 2 * trim,h:material.width - 2 * trim});
+
+function layout(items, material, settings, rotation, order, rule, bias, preferTurn = false, existing = [], trySecond = null) {
+  const boards = existing.map(board => ({...board,spaces:[...board.spaces],cuts:[...board.cuts],pieces:[...board.pieces]}));
+  const missing = [];
   const { trim, kerf } = settings;
-  const initial = { x: trim, y: trim, w: material.length - 2 * trim, h: material.width - 2 * trim };
+  const initial = usableSpace(material,trim);
   const sorted = [...items].sort((a, b) => order(b) - order(a));
   for (const item of sorted) {
     if (item.reason) { missing.push(item); continue; }
     const allowed = orientations(item, material);
     const wanted = rotation[item.key];
-    const turns = wanted === undefined ? allowed : allowed.filter(value => value === wanted);
-    let best;
+    const turns = wanted === undefined ? (preferTurn ? [...allowed].reverse() : allowed) : allowed.filter(value => value === wanted);
+    let best, second;
+    const explore = trySecond?.(item);
     function consider(board, space, index, boardIndex) {
       for (const turned of turns) {
         const w = turned ? item.width : item.length;
@@ -541,7 +554,12 @@ function layout(items, material, settings, rotation, order, rule, bias) {
           const smallGap = Math.min(space.w - w, space.h - h);
           const waste = area(space) - w * h;
           const score = rule === 0 ? [waste, -largest] : rule === 1 ? [smallGap, -largest, waste] : [boardIndex, waste, -largest];
-          if (!best || less(score, best.score)) best = { board, index, ...result, turned, score };
+          if (!best || less(score,best.score)) {
+            second = best;
+            best = {board,index,...result,turned,score};
+          } else if (explore && (!second || less(score,second.score))) {
+            second = {board,index,...result,turned,score};
+          }
         }
       }
     }
@@ -557,6 +575,7 @@ function layout(items, material, settings, rotation, order, rule, bias) {
       missing.push({ ...item, reason: fits ? 'Stock insuficiente' : 'No cabe con este formato, refilado y veta' });
       continue;
     }
+    if (explore && second) best = second;
     const { board, rect, turned } = best;
     board.spaces.splice(best.index, 1, ...best.spaces);
     board.cuts.push(...best.cuts.map(cut => ({ ...cut, key: item.key })));
@@ -569,15 +588,56 @@ function layout(items, material, settings, rotation, order, rule, bias) {
 }
 
 
-function bestLayout(items, material, settings, rotation) {
+function layoutSignature(result) {
+  const boards = result.boards.map(board => JSON.stringify(board.pieces
+    .map(p => JSON.stringify([p.id,p.x,p.y,p.turned])).sort()));
+  return boards.sort().join('|');
+}
+
+function bestLayouts(items, material, settings, rotation, limit = 1) {
   const orders = [p => p.length*p.width, p => Math.max(p.length,p.width),
     p => Math.min(p.length,p.width), p => p.length+p.width];
   let best;
-  for (const order of orders) for (const rule of [0,1,2]) for (const bias of [true,false]) {
-    const result=layout(items,material,settings,rotation,order,rule,bias);
-    if (!best || less(result.score,best.score)) best=result;
+  const alternatives = new Map();
+  function consider(result) {
+    if (!best || less(result.score,best.score)) best = result;
+    if (limit === 1) return;
+    const quality = result.score.slice(0,3);
+    if (less(best.score.slice(0,3),quality)) return;
+    for (const [key, candidate] of alternatives) {
+      if (less(quality,candidate.score.slice(0,3))) alternatives.delete(key);
+    }
+    const key = layoutSignature(result);
+    const previous = alternatives.get(key);
+    if (!previous || less(result.score,previous.score)) alternatives.set(key,result);
+    if (alternatives.size > limit) {
+      const worst = [...alternatives].reduce((a,b) => less(a[1].score,b[1].score) ? b : a);
+      alternatives.delete(worst[0]);
+    }
   }
-  return best;
+  for (const order of orders) for (const rule of [0,1,2]) for (const bias of [true,false]) {
+    consider(layout(items,material,settings,rotation,order,rule,bias));
+  }
+  if (limit === 1) return [best];
+
+  // Vary the processing order while retaining a preference for large pieces.
+  for (let seed = 1; seed <= 8; seed++) {
+    let sequence = seed;
+    const ranks = new Map(items.map(piece => {
+      sequence = (Math.imul(sequence,1664525) + 1013904223) >>> 0;
+      return [piece.key,area({w:piece.length,h:piece.width}) * (.6 + sequence / 4294967296)];
+    }));
+    consider(layout(items,material,settings,rotation,piece => ranks.get(piece.key),seed % 3,seed % 2 === 1,seed % 2 === 0));
+  }
+  if (alternatives.size < 3) {
+    const flexible = [...items].sort((a,b) => orders[0](b) - orders[0](a))
+      .filter(piece => rotation[piece.key] === undefined && orientations(piece,material).length > 1)
+      .slice(0,2);
+    for (const piece of flexible) for (const turned of [false,true]) {
+      consider(layout(items,material,settings,{...rotation,[piece.key]:turned},orders[0],0,true));
+    }
+  }
+  return [...alternatives.values()].sort((a,b) => less(a.score,b.score) ? -1 : less(b.score,a.score) ? 1 : 0);
 }
 
 function stockForBoard(material, format = 'full') {
@@ -587,23 +647,226 @@ function stockForBoard(material, format = 'full') {
 
 function fitBoard(pieces, material, settings, rotation = {}) {
   if (!pieces.length || material.length <= 2*settings.trim || material.width <= 2*settings.trim) return null;
-  const attempt=bestLayout(pieces,{...material,stock:1},settings,rotation);
+  const [attempt]=bestLayouts(pieces,{...material,stock:1},settings,rotation);
   if (attempt.missing.length || attempt.boards.length !== 1) return null;
   return {...attempt.boards[0],material};
 }
 
-function optimize(materials, pieces, settings, rotation = {}) {
-  const boards=[], missing=[];
-  for (const material of materials) {
-    const items=pieces.filter(p=>p.material===material.id)
-      .flatMap(p=>Array.from({length:p.quantity},(_,copy)=>({...p,key:p.id+'/'+(copy+1),copy:copy+1})));
-    if (!items.length) continue;
-    const best=bestLayout(items,stockForBoard(material),settings,rotation);
-    boards.push(...best.boards);
-    missing.push(...best.missing);
+// Keep the purchased formats and try different orders, including placing the forced piece first.
+function fitExistingBoards(boards, settings, rotation, pieceKey) {
+  const items = boards.flatMap(board => board.pieces);
+  const templates = boards.map(({material},index) => ({
+    index,material,spaces:[usableSpace(material,settings.trim)],cuts:[],pieces:[]
+  })).sort((a,b) => area(a.spaces[0]) - area(b.spaces[0]));
+  const stock = {...boards[0].material,stock:boards.length};
+  const orders = [p => p.length * p.width, p => Math.max(p.length,p.width),
+    p => Math.min(p.length,p.width), p => p.length + p.width];
+  for (const priority of [true,false]) {
+    for (const order of orders) {
+      const rank = piece => priority && piece.key === pieceKey ? Infinity : order(piece);
+      for (const rule of [0,2,1]) {
+        for (const bias of [true,false]) {
+          const plan = layout(items,stock,settings,rotation,rank,rule,bias,!bias,templates);
+          if (plan.missing.length || plan.boards.some(board => !board.pieces.length)) continue;
+          return plan.boards.sort((a,b) => a.index - b.index).map(({index,...board}) => board);
+        }
+      }
+    }
   }
-  return {boards,missing};
+  return null;
 }
+
+const placedArea = pieces => pieces.reduce((sum,p) => sum + p.length * p.width,0);
+
+function consolidate(result, material, settings, rotation) {
+  if (result.missing.length || result.boards.length < 2) return result;
+  let {boards} = result;
+  const orders = [p => p.length * p.width, p => Math.max(p.length,p.width)];
+  const available = (sum,board) => sum + board.spaces.reduce((total,space) => total + area(space),0);
+  const usable = (material.length - 2 * settings.trim) * (material.width - 2 * settings.trim);
+
+  // Try removing the least occupied sheets. Keep a change only when all pieces fit.
+  for (let pass = 0; pass < 3 && boards.length > 1; pass++) {
+    const light = boards.map(board => ({board,used:placedArea(board.pieces)}))
+      .sort((a,b) => a.used - b.used).slice(0,3);
+    let reduced;
+    for (const {board,used} of light) {
+      const remaining = boards.filter(b => b !== board);
+      if (remaining.reduce(available,0) + EPS < used) continue;
+      for (const order of orders) {
+        const attempt = layout(board.pieces,{...material,stock:remaining.length},settings,rotation,order,0,true,false,remaining);
+        if (!attempt.missing.length) { reduced = attempt.boards; break; }
+      }
+      if (reduced) break;
+    }
+    if (!reduced && light[0].used + light[1].used <= usable + EPS) {
+      const [first,second] = light.map(entry => entry.board);
+      const folded = fitBoard([...first.pieces,...second.pieces],material,settings,rotation);
+      if (folded) reduced = [...boards.filter(b => b !== first && b !== second),folded];
+    }
+    if (!reduced) break;
+    boards = reduced;
+  }
+  return boards === result.boards ? result :
+    {boards,missing:[],score:[0,0,boards.length,boards.reduce((sum,b) => sum+b.cuts.length,0)]};
+}
+
+function materialLayouts(materials, pieces, settings, rotation, limit) {
+  return materials.flatMap(material => {
+    const items = pieces.filter(p => p.material === material.id)
+      .flatMap(p => Array.from({length:p.quantity},(_,copy) => ({...p,key:p.id+'/'+(copy+1),copy:copy+1})));
+    if (!items.length) return [];
+    const stock = stockForBoard(material);
+    const candidates = bestLayouts(items,stock,settings,rotation,limit)
+      .map(result => consolidate(result,stock,settings,rotation))
+      .sort((a,b) => less(a.score,b.score) ? -1 : less(b.score,a.score) ? 1 : 0);
+    const best = candidates[0].score.slice(0,3);
+    const seen = new Set();
+    return [candidates.filter(result => {
+      if (less(best,result.score.slice(0,3))) return false;
+      const key = layoutSignature(result);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })];
+  });
+}
+
+function joinLayouts(layouts) {
+  return {boards:layouts.flatMap(result => result.boards),missing:layouts.flatMap(result => result.missing)};
+}
+
+function optimize(materials, pieces, settings, rotation = {}) {
+  return joinLayouts(materialLayouts(materials,pieces,settings,rotation,1).map(([best]) => best));
+}
+
+function optimizeAlternatives(materials, pieces, settings, rotation = {}) {
+  const limit = 8;
+  const groups = materialLayouts(materials,pieces,settings,rotation,limit);
+  const best = groups.map(([layout]) => layout);
+  const plans = [joinLayouts(best)];
+  for (let variant = 1; variant < limit && plans.length < limit; variant++) {
+    for (const [index, group] of groups.entries()) {
+      if (!group[variant]) continue;
+      plans.push(joinLayouts(best.map((current,i) => i === index ? group[variant] : current)));
+      if (plans.length === limit) break;
+    }
+  }
+  return plans;
+}
+
+function largestOffcut(boards) {
+  let largest = null;
+  for (const [index,board] of boards.entries()) {
+    for (const space of board.spaces ?? []) {
+      if (!largest || less([-area(space),-Math.min(space.w,space.h)],[-area(largest),-Math.min(largest.w,largest.h)])) {
+        largest = {...space,index};
+      }
+    }
+  }
+  return largest;
+}
+
+function offcutScore(boards) {
+  const largest = largestOffcut(boards);
+  return [largest ? -area(largest) : 0,largest ? -Math.min(largest.w,largest.h) : 0];
+}
+
+// Ignore sheet permutations within the same format and swaps of copies of the same part.
+function rearrangementSignature(boards) {
+  const mm = value => Math.round(value * 1000);
+  return boards.map(({material:m,pieces}) => JSON.stringify([m.format ?? 'full',m.length,m.width,m.price,
+    pieces.map(p => JSON.stringify([p.id,mm(p.x),mm(p.y),p.turned])).sort()])).sort().join('|');
+}
+
+function rearrangeBoards(boards, settings, rotation = {}, {seed = 1, seen = new Set()} = {}) {
+  if (!boards.length) return null;
+  const {trim,kerf} = settings;
+  const items = boards.flatMap(board => board.pieces);
+  const templates = boards.map(({material}) => ({material,pieces:[],cuts:[],spaces:[usableSpace(material,trim)]}));
+  const inventory = {...boards[0].material,stock:templates.length};
+  const totalFreeArea = templates.reduce((sum,b) => sum + area(b.spaces[0]),0) - placedArea(items);
+  const orders = [p => p.length * p.width, p => Math.max(p.length,p.width),
+    p => Math.min(p.length,p.width), p => p.length + p.width];
+  const current = rearrangementSignature(boards);
+  const largeJob = items.length > 200;
+  const deadline = performance.now() + 1350;
+  let winner = null;
+  let score = null;
+
+  function attempt(order, rule, bias, preferTurn, orientationsByKey, stock, trySecond = null, reservation = null) {
+    const plan = layout(items,inventory,settings,orientationsByKey,order,rule,bias,preferTurn,stock,trySecond);
+    if (plan.missing.length || plan.boards.some(board => !board.pieces.length)) return false;
+    if (reservation) plan.boards[reservation.index].spaces.push(reservation.scrap);
+    const next = [...offcutScore(plan.boards),plan.score[3]];
+    if (score && !less(next,score)) return true;
+    const signature = rearrangementSignature(plan.boards);
+    if (signature !== current && !seen.has(signature)) {
+      winner = plan.boards;
+      score = next;
+    }
+    return true;
+  }
+
+  for (const [i,order] of orders.entries()) {
+    for (const bias of [true,false]) {
+      attempt(order,i%3,bias,!bias,rotation,templates);
+    }
+  }
+
+  // Restart with varied insertion orders, orientations and choices of free rectangle.
+  let randomState = seed >>> 0;
+  const draw = () => {
+    randomState = (Math.imul(randomState,1664525) + 1013904223) >>> 0;
+    return randomState / 4294967296;
+  };
+  const maxTrials = largeJob ? 22 : 68;
+  for (let trial = 0; trial < maxTrials && performance.now() < deadline; trial++) {
+    const base = orders[trial % orders.length];
+    const ranks = new Map(), alternate = new Set(), turns = {...rotation};
+    const variation = trial % 2 ? .3 : .65;
+    for (const piece of items) {
+      ranks.set(piece.key,base(piece) * (1 + variation * (2 * draw() - 1)));
+      if (trial % 3 === 0 && draw() < .06) alternate.add(piece.key);
+      if (trial % 3 === 1 && turns[piece.key] === undefined && orientations(piece,inventory).length > 1 && draw() < .16) {
+        turns[piece.key] = draw() < .5;
+      }
+    }
+    attempt(p => ranks.get(p.key),trial%3,draw()<.5,draw()<.5,turns,templates,p => alternate.has(p.key));
+  }
+
+  // Test a continuous strip as the first cut on each format while there is time.
+  const testedFormats = new Set();
+  for (const [index,board] of templates.entries()) {
+    const [rect] = board.spaces;
+    const format = [rect.w,rect.h].join('×');
+    if (testedFormats.has(format)) continue;
+    testedFormats.add(format);
+    for (const axis of ['x','y']) {
+      const span = axis === 'x' ? rect.w : rect.h;
+      const cross = axis === 'x' ? rect.h : rect.w;
+      let low = Math.max(0,-(score?.[0] ?? 0) / cross);
+      let high = Math.min(span - kerf,totalFreeArea / cross);
+      for (let step = 0; step < 8 && high - low >= .25 && performance.now() < deadline; step++) {
+        const size = (low + high) / 2;
+        const cutSize = Math.ceil((span - size - kerf) * 10 - EPS) / 10;
+        const [keep,scrap,cut] = cutSpace(rect,axis,cutSize,kerf);
+        if (!scrap) break;
+        const stock = [...templates];
+        stock[index] = {...board,spaces:[keep],cuts:[cut]};
+        const reservation = {index,scrap};
+        let fits = false;
+        for (const [i,order] of orders.slice(0,3).entries()) {
+          fits = attempt(order,i,i !== 1,i === 1,rotation,stock,null,reservation) || fits;
+        }
+        if (fits) low = Math.max(size,-(score?.[0] ?? 0) / cross);
+        else high = size;
+      }
+    }
+  }
+  return winner;
+}
+
 
 const norm = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -856,6 +1119,8 @@ function createWorkbook(sheets) {
   return zipStored(files);
 }
 
+
+
 const reMaterial = /^\s*(?:MATERIAL\s*)?:\s*([A-Z]{1,8}\d+(?:[.,]\d+)?)\s*[-–]\s*(.+?)\s*\(\d+\s+(?:items?|piezas?)\s*\)\s*$/i;
 const thicknessFor = code => mm(/([0-9]+(?:[.,]\d+)?)$/.exec(code)?.[1]);
 const tape = value => {
@@ -952,7 +1217,7 @@ function readMatrizParts(rows, useModel) {
     pieces.push({
       code:get('code'),name:description || 'Pieza ' + (pieces.length+1),materialName:[code,color].filter(Boolean).join(' · ') || 'Sin asignar',
       color,thickness:thick > 0 ? thick : null,length,width,quantity,band,pending:[],instance:'',
-      groove, hinges, operations:extra, grain:['s','si','yes','y'].includes(grain) ? 'length' : 'auto'
+      groove, hinges, operations:extra, grain:['s','si','yes','y'].includes(grain) ? 'piece-length' : 'auto'
     });
   }
   if (!pieces.length) throw new Error('La hoja de Matriz no tiene piezas válidas.');
@@ -1019,7 +1284,7 @@ function readMatrizXml(source) {
       code:get('id'), name:get('label') || 'Pieza ' + (index + 1),
       materialName, color:'', thickness:thickness > 0 ? thickness : null,
       length, width, quantity, band, pending:[], instance:'',
-      grain:grain && grain !== '0' ? 'length' : 'auto',
+      grain:grain && grain !== '0' ? 'piece-length' : 'auto',
       allowRotation:!['0','false','no'].includes(get('allow_rotation').toLowerCase()),
       included:!['0','false','no'].includes(get('useit').toLowerCase()),
       groove:joinOperations(get('ranurado') || get('groove')),
@@ -1030,6 +1295,8 @@ function readMatrizXml(source) {
   if (!pieces.length) throw new Error('El XML de Sistema Matriz no contiene piezas válidas.');
   return {pieces,rejected,xml:true,checkGrain,machining:pieces.filter(p => p.groove || p.hinges).length};
 }
+
+
 
 function edgeType(value) {
   if (/^(d|delgad[oa])$/i.test(value) || /^delgad[oa]\b/i.test(value)) return 'D';
@@ -1094,6 +1361,7 @@ function budget(state) {
     needsPlan: pieces.length > 0 && (!state.plan || state.plan.missing.length > 0)
   };
 }
+
 
 const fmt = value => Number(value).toLocaleString('es-PE', { maximumFractionDigits: 4 });
 const dimensions = (a, b) => fmt(a) + ' × ' + fmt(b);
@@ -1230,6 +1498,8 @@ function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false,
   };
 }
 
+
+
 const estimateNotice = "El plano, el número de tableros y el presupuesto son estimaciones. Pueden variar según el programa de optimización, el ancho del disco, el refilado, el formato disponible y las tarifas del centro de corte. Confirma el plano y el precio final con tu proveedor antes de autorizar el trabajo.";
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const opt = (value, label, current) => '<option value="' + esc(value) + '"' + (value === current ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -1271,7 +1541,20 @@ const card = content => '<div class="card">' + content + '</div>';
 const note = (msg, warn = false) => '<p class="note' + (warn ? ' warn' : '') + '">' + esc(msg) + '</p>';
 const boardArt = '<div class="board-illustration" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>';
 const empty = (title, text, actions, art = false) => '<div class="empty">' + (art ? boardArt : '') + '<h2>' + esc(title) + '</h2><p class="muted">' + esc(text) + '</p><div class="inline">' + actions + '</div></div>';
-const grainLabel = key => ({none:'Sin veta',length:'A lo largo',width:'A lo ancho'})[key] ?? '';
+const grainLabel = key => ({none:'Sin veta',length:'Veta ↔ paralela al largo',width:'Veta ↕ paralela al ancho'})[key] ?? 'Sin veta';
+function pieceOrientation(piece, material) {
+  if (piece.grain === 'length') return 'Orientación fija · largo horizontal';
+  if (piece.grain === 'width') return 'Orientación fija · largo vertical';
+  if (piece.grain === 'piece-length') return 'Veta por el largo de la pieza';
+  if (piece.grain === 'piece-width') return 'Veta por el ancho de la pieza';
+  return material && material.grain !== 'none' ? 'Largo de la pieza alineado con la veta' : '';
+}
+function rotationStatus(piece, material) {
+  const orientation = pieceOrientation(piece,material);
+  if (orientation) return orientation;
+  if (piece.length === piece.width) return 'Pieza cuadrada';
+  return piece.allowRotation === false ? 'Giro libre desactivado' : '';
+}
 const edgeText = (p, key) => '<span class="tight">' + esc(p.band[key] || '—') + '</span>';
 const taperInfo = '<div class="edge-diagram" aria-label="L1 arriba, L2 abajo, A1 izquierda, A2 derecha"><span></span><span>L1</span><span></span><span>A1</span><i></i><span>A2</span><span></span><span>L2</span></div>';
 
@@ -1303,7 +1586,7 @@ function renderParts(state, ui) {
   const review = pending ? button('Revisar códigos (' + pending + ')','edge-review','small') : '';
   const actions = review + (state.pieces.length ? button('PDF solo lista','print-list','small') : '') +
     button('Plantilla Excel','template','small') + button('+ Añadir pieza','edit-piece','small primary');
-  const intro = head('Despiece','Edita las celdas directamente. Pulsa un encabezado para ordenar. Medidas en mm.',actions);
+  const intro = head('Despiece','Edita las celdas y pulsa un encabezado para ordenar. Girar permite probar 90° si la veta lo permite. Medidas en mm.',actions);
   if (!state.pieces.length) return card(intro + empty('Empieza con tu lista de piezas', 'Importa tu archivo de Sistema Matriz, OpenCutList o Excel. También puedes añadir piezas a mano.', button('Importar despiece','import','primary') + button('Probar con un ejemplo','example'),true));
   const f = ui.filters, results = visibleParts(state,ui);
   const filter = '<div class="filter-bar">' +
@@ -1317,6 +1600,7 @@ function renderParts(state, ui) {
   const materials = state.materials.map(m => [m.id,materialLabel(m)]);
   const rows = results.map(p => {
     const enabled = p.included !== false;
+    const orientation = pieceOrientation(p,state.materials.find(m => m.id === p.material));
     const status = '<input type="checkbox" class="piece-check" data-piece-check="' + esc(p.id) + '" aria-label="Incluir pieza ' + esc(p.code) + '"' + (enabled ? ' checked' : '') + '>';
     const attrs = (name,label,more='') => 'data-part-field="' + name + '" aria-label="' + label + ' de ' + esc(p.code) + '" ' + more;
     const text = (key,label,more) => input(key,p[key],attrs(key,label,more));
@@ -1325,7 +1609,7 @@ function renderParts(state, ui) {
       status,
       text('name','Nombre','required maxlength="120"') + (p.pending.length ? '<span class="pending small-text">' + esc(p.pending.join(' / ')) + '</span>' : ''),
       size('length'), size('width'), number('quantity',p.quantity,attrs('quantity','Cantidad','min="1" max="800" step="1" required')),
-      select('material',materials,p.material,attrs('material','Material')),
+      select('material',materials,p.material,attrs('material','Material')) + (orientation ? '<small class="muted piece-orientation">' + esc(orientation) + '</small>' : ''),
       ...edgeKeys.map(key => input(key,p.band[key],attrs(key,key,'list="inline-edges" placeholder="—" maxlength="60"'))),
       text('groove','Ranurado','maxlength="120" placeholder="—"'),
       text('hinges','Abisagrado','maxlength="120" placeholder="—"'),
@@ -1384,17 +1668,26 @@ function renderPlan(state, ui) {
   if (!plan.boards.length) return card(title + missing + '<div class="card-body"></div>');
   const board = plan.boards[ui.boardIndex] ?? plan.boards[0], chosen = board.pieces.find(p => p.key === ui.selected);
   const tabs = '<div class="board-picker" aria-label="Tableros del plano">' + plan.boards.map((b,i) => button('Tablero ' + (i + 1) + (b.material.format==='half' ? ' · ½' : ''),'board','small ' + (i === ui.boardIndex ? 'chosen' : ''),String(i))).join('') + '</div>';
+  const candidates = ui.alternatives ?? [];
+  const cuts = plan.boards.reduce((sum,b) => sum + b.cuts.length,0);
+  const variants = candidates.length ? '<div class="board-info plan-variants"><div><strong>' +
+    (candidates.length === 1 ? 'Un acomodo encontrado' : 'Acomodo ' + (ui.alternative + 1) + ' de ' + candidates.length) +
+    '</strong><span class="muted small-text"> · ' + plan.boards.length + ' tableros · ' + cuts + ' cortes de despiece</span></div>' +
+    (candidates.length > 1 ? '<div class="inline">' + button('Anterior','plan-previous','small') +
+      button('Siguiente acomodo','plan-next','small primary') + '</div>' : '') + '</div>' : '';
   const half = board.material.format === 'half';
-  const label = '<div class="inline">' + materialChip(board.material) + (half ? '<strong class="half-tag">Media plancha</strong>' : '') + '<span class="muted small-text">' + dimensions(board.material.length,board.material.width) + ' mm · ' + fmt(Math.round(percent(board)*1000)/10) + '% aprovechado</span></div>';
+  const label = '<div class="inline">' + materialChip(board.material) + (half ? '<strong class="half-tag">Media plancha</strong>' : '') + '<span class="muted small-text">' + dimensions(board.material.length,board.material.width) + ' mm · ' + fmt(Math.round(percent(board)*1000)/10) + '% aprovechado · ' + esc(grainLabel(board.material.grain)) + '</span></div>';
+  const rearrange = button('Reacomodar','rearrange-offcut','small primary') +
+    (ui.offcutUndo ? button('Deshacer reacomodo','undo-offcut','small') : '');
   const conversion = button(half ? 'Editar media plancha' : 'Convertir a media plancha','half-board','small') + (half ? button('Volver a plancha completa','full-board','small') : '');
   let selected = '<p class="muted small-text">Selecciona una pieza en el plano o en la lista.</p>';
   if (chosen) selected = '<p><strong>' + esc(chosen.code + ' · ' + chosen.name) + '</strong> <span class="muted small-text">· ' + dimensions(chosen.length,chosen.width) + ' mm' + (chosen.turned ? ' · Girada 90°' : '') + '</span></p>'
-    + (orientations(chosen,board.material).length > 1 ? button('Girar 90° y reacomodar','rotate','small primary',chosen.key) : '<span class="small-text muted">' + (chosen.length === chosen.width ? 'Pieza cuadrada o con orientación fija' : 'Giro desactivado o limitado por la veta') + '</span>');
+    + (orientations(chosen,board.material).length > 1 ? button('Girar 90° y reacomodar','rotate','small primary',chosen.key) : '<span class="small-text muted">' + esc(rotationStatus(chosen,board.material)) + '</span>');
   const list = '<details class="cut-details" open><summary>Piezas de este tablero (' + board.pieces.length + ')</summary>' + table(['ID','Pieza','Largo × ancho (mm)','L1','L2','A1','A2','Ranurado','Abisagrado','Observaciones','Plano'], board.pieces.map(p => cells([
     esc(p.code), esc(p.name) + (p.quantity > 1 ? ' · copia ' + p.copy : ''), dimensions(p.length,p.width),
     ...edgeKeys.map(key => edgeText(p,key)), esc(p.groove || '—'), esc(p.hinges || '—'), '<span class="workshop-note">' + esc(p.operations || '—') + '</span>', button(p.key === ui.selected ? 'Seleccionada' : 'Seleccionar','select-piece','small',p.key)
   ]))) + '</details>';
-  return card(title + '<div class="banner">' + note(estimateNotice) + '</div>' + missing + tabs + '<div class="board-info">' + label + '<div class="inline">' + conversion + button(ui.showCuts ? 'Ocultar cortes' : 'Mostrar cortes','toggle-cuts','small')
+  return card(title + '<div class="banner">' + note(estimateNotice) + '</div>' + missing + variants + '<div class="board-info"><p class="muted small-text">Prueba otra distribución en todos los tableros del material.</p><div class="inline">' + rearrange + '</div></div>' + tabs + '<div class="board-info">' + label + '<div class="inline">' + conversion + button(ui.showCuts ? 'Ocultar cortes' : 'Mostrar cortes','toggle-cuts','small')
 + '<label class="check-label offcuts-toggle"><input type="checkbox" id="showOffcuts"' + (ui.showOffcuts ? ' checked' : '') + '> Mostrar sobrantes</label></div></div>'
     + '<div class="board-area"><canvas id="diagram" aria-label="Diagrama del tablero. Debajo está la lista de piezas seleccionables."></canvas></div>'
     + '<div class="board-info">' + selected + '</div><div class="board-info small-text muted">Marcas de canto en el plano · Verde: delgado · Morado: grueso · Marrón: otro</div>'
@@ -1512,6 +1805,8 @@ function renderProjectSummary(state) {
     '</strong><span>Materiales</span></div><div><strong' + boardClass + '>' + boardLabel + '</strong><span>Tableros</span></div></div>' +
     (excluded ? '<p>' + fmt(excluded) + (excluded===1?' pieza excluida':' piezas excluidas') + '</p>' : '') + '</div>';
 }
+
+
 
 function download(blob,name) {
   const link = document.createElement('a');
@@ -1674,6 +1969,8 @@ function printCustomerQuote(state, data = budget(state)) {
   window.print();
 }
 
+
+
 const $ = selector => document.querySelector(selector);
 const id = () => 'i' + Array.from(crypto.getRandomValues(new Uint32Array(3)), n => n.toString(36)).join('');
 const blankBands = () => Object.fromEntries(edgeKeys.map(k => [k,'']));
@@ -1733,7 +2030,7 @@ if (recoverMatrizEdges(state.pieces)) {
   state.rotations = {};
   stay();
 }
-const ui = { tab:'parts',boardIndex:0,selected:null,showCuts:true,showOffcuts:false,includeCutOrder:false,filters:{} };
+const ui = { tab:'parts',boardIndex:0,selected:null,showCuts:true,showOffcuts:false,includeCutOrder:false,filters:{},alternatives:[],alternative:0,offcutUndo:null,rearrangement:null };
 let toastTimer;
 
 function stay() {
@@ -1744,7 +2041,14 @@ function toast(message) {
   const node = $('#toast'); node.textContent = message; node.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { node.hidden = true; },6500);
 }
+function clearAlternatives() {
+  ui.alternatives = [];
+  ui.alternative = 0;
+  ui.offcutUndo = null;
+  ui.rearrangement = null;
+}
 function invalidate() {
+  clearAlternatives();
   state.plan = null; state.rotations = {}; ui.boardIndex = 0; ui.selected = null;
 }
 function update() { stay(); render(); }
@@ -1760,6 +2064,7 @@ function render() {
     btn.tabIndex = btn.dataset.tab === ui.tab ? 0 : -1;
   });
   $('#workspace').innerHTML = renderWorkspace(state,ui);
+  $('#calculate').textContent = ui.alternatives.length > 1 ? 'Ver otro acomodo' : 'Optimizar cortes';
   $('#projectSummary').innerHTML = renderProjectSummary(state);
   const check = $('#toggleVisible');
   if (check) {
@@ -1818,7 +2123,7 @@ function editMaterial(current) {
     field('Color o acabado',input('color',m.color,'maxlength="100" placeholder="Blanco, Roble…"')) +
     field('Muestra de color','<input type="color" name="swatch" value="' + swatch(m) + '">') +
     field('Grosor (mm)',number('thickness',m.thickness,'min="0.01" max="2000" step="0.01" required')) +
-    field('Veta del tablero',select('grain',[['none','Sin veta'],['length','A lo largo'],['width','A lo ancho']],m.grain)) +
+    field('Veta del tablero',select('grain',[['none','Sin veta'],['length','Paralela al largo (↔)'],['width','Paralela al ancho (↕)']],m.grain)) +
     field('Largo del tablero (mm)',number('length',m.length ?? suggested.length,'min="1" max="30000" step="0.01" required placeholder="Ej. 2440"')) +
     field('Ancho del tablero (mm)',number('width',m.width ?? suggested.width,'min="1" max="30000" step="0.01" required placeholder="Ancho de tu proveedor"')) +
     field('Stock (vacío = ilimitado)',number('stock',m.stock,'min="1" max="10000" step="1"')) +
@@ -1828,6 +2133,7 @@ function editMaterial(current) {
       for (const prop of ['thickness','length','width','stock','price']) next[prop] = n(values,prop);
       const geometryChanged = current && ['thickness','length','width','stock','grain'].some(prop => current[prop] !== next[prop]);
       if (current) Object.assign(current,next); else state.materials.push(next);
+      clearAlternatives();
       if (geometryChanged) invalidate();
       else state.plan?.boards.filter(board => board.material.id === next.id).forEach(board => { board.material = board.material.format === 'half' ? {...board.material,name:next.name,color:next.color,swatch:next.swatch} : stockForBoard(next); });
       update();
@@ -1865,8 +2171,14 @@ function editPiece(current) {
     field('Ancho (mm)',number('width',p.width,'min="0.01" max="30000" step="any" required')) +
     field('Cantidad',number('quantity',p.quantity,'min="1" max="' + maxCopies + '" step="1" required')) +
     field('Material',select('material',state.materials.map(m => [m.id,materialLabel(m)]),p.material,'required')) +
-    '<label class="check-label"><input type="checkbox" name="allowRotation"' + (p.allowRotation === false ? '' : ' checked') + '> Permitir giro si la veta lo admite</label>' +
-    field('Orientación en el plano',select('grain',[['auto','Según material'],['length','Fijar el largo horizontal'],['width','Fijar el largo vertical']],p.grain),'wide') + '</div>' + taperInfo +
+    '<label class="check-label"><input type="checkbox" name="allowRotation"' + (p.allowRotation === false ? '' : ' checked') + '> Permitir giro libre de 90°</label>' +
+    field('Veta u orientación de la pieza',select('grain',[
+      ['auto','Automática · veta según el tablero'],
+      ['piece-length','Veta paralela al largo de la pieza'],
+      ['piece-width','Veta paralela al ancho de la pieza'],
+      ['length','Fijar el largo de la pieza horizontal'],
+      ['width','Fijar el largo de la pieza vertical']
+    ],p.grain),'wide') + '</div>' + note('Permitir giro deja que el optimizador pruebe las dos posiciones cuando la veta y la orientación lo permiten. Para solicitar un giro concreto, selecciona la pieza en el plano.') + taperInfo +
     '<div class="fields">' + edgeKeys.map(k => field(labels[k],input(k,p.band[k],'list="edge-types" maxlength="60" placeholder="Sin canto"'))).join('') +
     '<datalist id="edge-types"><option value="Delgado"><option value="Grueso"></datalist></div>' +
     '<div class="fields">' + field('Ranurado',input('groove',p.groove,'maxlength="120"')) +
@@ -2034,7 +2346,7 @@ async function importFile(file) {
         (data.rejected.length ? note('Filas que se omitirán por medidas o cantidades inválidas: ' + data.rejected.slice(0,20).join(', ') + (data.rejected.length > 20 ? '…' : ''),true) : '') +
         (data.xml ? note('XML de Sistema Matriz · Se usarán directamente las medidas de corte del archivo. Los cantos se mantienen por lado.') : '') +
         (data.xml && !data.machining ? note('Este XML no incluye datos de ranurado ni de abisagrado. Si los necesitas, importa el Excel de Sistema Matriz.') : '') +
-        (data.checkGrain ? note(data.checkGrain + ' filas traen una marca de veta. Se fijó el largo en el plano. Revisa la orientación en Detalles.',true) : '') +
+        (data.checkGrain ? note(data.checkGrain + ' filas traen una marca de veta. Se alineará el largo de esas piezas con la veta del tablero. Revisa la orientación en Editar pieza.',true) : '') +
         (data.matriz ? note('Matriz · Importa una sola hoja. Las columnas Largo′ y Ancho′ contienen las medidas ajustadas para corte.') : '') +
         (data.differences ? note(data.differences + ' filas tienen dos juegos de medidas. Revisa las medidas de corte antes de confirmar.',true) : '') +
         (data.thicknessConflicts ? note(data.thicknessConflicts + ' filas tienen un espesor distinto al del código de material. Se usó el grosor del código del grupo.',true) : '') +
@@ -2049,7 +2361,22 @@ async function importFile(file) {
   await preview();
 }
 
+function selectAlternative(index) {
+  ui.alternative = (index + ui.alternatives.length) % ui.alternatives.length;
+  const plan = ui.alternatives[ui.alternative];
+  state.plan = {boards:[...plan.boards],missing:[...plan.missing]};
+  ui.boardIndex = 0; ui.selected = null; ui.tab = 'plan';
+  update();
+}
+
 function runCalculation() {
+  ui.offcutUndo = null;
+  ui.rearrangement = null;
+  if (ui.alternatives.length) {
+    selectAlternative(ui.alternative + 1);
+    if (ui.alternatives.length === 1) toast('Solo se encontró un acomodo con estas medidas y restricciones.');
+    return;
+  }
   const pieces = includedPieces(state.pieces);
   if (!pieces.length) { showTab('parts'); toast('Incluye al menos una pieza antes de optimizar.'); return; }
   const active = new Set(pieces.map(p => p.material));
@@ -2060,17 +2387,32 @@ function runCalculation() {
     toast('Configura las medidas de ' + (wrong.map(m => m.name + (m.thickness ? ' ' + m.thickness + ' mm' : '')).join(', ') || 'los materiales asignados') + ' antes de optimizar.');
     return;
   }
-  state.plan = optimize(needed,pieces,state);
-  const chosen = new Map(state.halfPlans.map(half=>[half.key,half]));
-  for (let i=0;i<state.plan.boards.length;i++) {
-    const board=state.plan.boards[i], spec=chosen.get(boardSignature(board));
-    if (!spec) continue;
-    const {length,width,price}=spec;
-    const next=fitFormat(board,board.material,{length,width,price},{});
-    if (next) state.plan.boards[i]=next;
-  }
-  state.rotations = {}; ui.boardIndex = 0; ui.selected = null; ui.tab = 'plan';
-  update();
+  const current = state.plan;
+  const locked = new Set(current?.boards.filter(board => board.material.format === 'half').map(board => board.material.id));
+  const plans = optimizeAlternatives(needed.filter(m => !locked.has(m.id)),pieces,state,state.rotations);
+  const savedHalves = new Map(state.halfPlans.map(half => [half.key,half]));
+  const prepared = plans.map(plan => {
+    const boards = plan.boards.map(board => {
+      const spec = savedHalves.get(boardSignature(board));
+      if (!spec) return board;
+      const {length,width,price} = spec;
+      return fitFormat(board,board.material,{length,width,price}) ?? board;
+    });
+    if (locked.size) boards.push(...current.boards.filter(board => locked.has(board.material.id)));
+    return {boards,missing:[...plan.missing,...(current?.missing.filter(p => locked.has(p.material)) ?? [])]};
+  });
+  const formats = plan => JSON.stringify(plan.boards.map(({material:m}) =>
+    JSON.stringify([m.id,m.format,m.length,m.width,m.price])).sort());
+  const pending = plan => plan.missing.map(p => p.key).sort().join(',');
+  const reference = prepared[0];
+  const seen = new Set();
+  ui.alternatives = prepared.filter(plan => {
+    const signature = layoutSignature(plan);
+    if (formats(plan) !== formats(reference) || pending(plan) !== pending(reference) || seen.has(signature)) return false;
+    seen.add(signature);
+    return true;
+  });
+  selectAlternative(0);
 }
 
 
@@ -2080,12 +2422,76 @@ function rememberHalf(board, half) {
   state.halfPlans = state.halfPlans.filter(item=>item.key!==key);
   if (half) state.halfPlans.push({key,...half});
 }
+function setRearrangedBoards(id, boards, selectedKey = null) {
+  const previous = state.plan.boards.filter(board => board.material.id === id);
+  const keys = new Set(previous.filter(board => board.material.format === 'half').map(boardSignature));
+  state.halfPlans = state.halfPlans.filter(plan => !keys.has(plan.key));
+  for (const board of boards) {
+    const {format,length,width,price} = board.material;
+    if (format === 'half') rememberHalf(board,{length,width,price:price ?? null});
+  }
+  let next = 0;
+  state.plan.boards = state.plan.boards.map(board => board.material.id === id ? boards[next++] : board);
+  const board = selectedKey ? boards.find(b => b.pieces.some(p => p.key === selectedKey)) : boards[largestOffcut(boards)?.index ?? 0];
+  ui.boardIndex = state.plan.boards.indexOf(board);
+}
+
+async function rearrangeMaterial() {
+  const plan = state.plan;
+  const id = plan?.boards[ui.boardIndex]?.material.id;
+  if (!id) return;
+  if (plan.missing.some(piece => piece.material === id)) {
+    toast('Este material tiene piezas pendientes. Completa el plano antes de reacomodarlo.');
+    return;
+  }
+  const control = $('[data-act="rearrange-offcut"]');
+  if (!control || control.disabled) return;
+  control.disabled = true;
+  control.textContent = 'Buscando…';
+  const before = plan.boards.filter(board => board.material.id === id);
+  const search = ui.rearrangement?.id === id ? ui.rearrangement : {id,seed:1,seen:new Set()};
+  search.seen.add(rearrangementSignature(before));
+  await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve,0)));
+  if (state.plan !== plan || !control.isConnected) return;
+  const after = rearrangeBoards(before,state,state.rotations,search);
+  search.seed += 1;
+  ui.showOffcuts = true;
+  if (!after) {
+    ui.rearrangement = search;
+    render();
+    $('[data-act="rearrange-offcut"]')?.focus();
+    toast('No salió un acomodo distinto en esta búsqueda. Pulsa Reacomodar para probar más variantes.');
+    return;
+  }
+  clearAlternatives();
+  ui.rearrangement = search;
+  setRearrangedBoards(id,after);
+  ui.offcutUndo = {id,boards:before};
+  ui.selected = null;
+  update();
+  $('[data-act="rearrange-offcut"]')?.focus();
+  const size = rect => rect ? fmt(rect.w) + ' × ' + fmt(rect.h) + ' mm' : 'sin retazo';
+  toast('Nuevo acomodo. Retazo mayor: ' + size(largestOffcut(before)) + ' → ' + size(largestOffcut(after)) + '.');
+}
+
+function undoRearrangement() {
+  const previous = ui.offcutUndo;
+  if (!state.plan || !previous) return;
+  clearAlternatives();
+  setRearrangedBoards(previous.id,previous.boards);
+  ui.selected = null;
+  update();
+  $('[data-act="rearrange-offcut"]')?.focus();
+  toast('Se recuperó el acomodo anterior.');
+}
+
 function fitFormat(board, material, half, rotation = state.rotations) {
   if (half && (half.length > material.length || half.width > material.width ||
       half.length * half.width >= material.length * material.width)) return null;
   return fitBoard(board.pieces,stockForBoard({...material,half},half?'half':'full'),state,rotation);
 }
 function replaceActiveBoard(next) {
+  clearAlternatives();
   state.plan.boards[ui.boardIndex] = next;
   ui.selected = null;
   update();
@@ -2142,22 +2548,35 @@ function rotate(pieceKey) {
   if (!chosen || orientations(chosen,board.material).length <= 1) return;
   const material = state.materials.find(m => m.id === board.material.id);
   const rotations = {...state.rotations,[pieceKey]:!chosen.turned};
-  if (state.plan.boards.some(b=>b.material.id===material.id && b.material.format==='half')) {
-    const next=fitBoard(board.pieces,board.material,state,rotations);
-    if (!next) { toast('No cabe girada en este tablero respetando el disco, el refilado y la veta.'); return; }
-    state.plan.boards[ui.boardIndex]=next;
-    state.rotations=rotations;
-    update(); toast('Pieza girada dentro de este tablero.');
+  const currentBoards = state.plan.boards.filter(b => b.material.id === material.id);
+  if (currentBoards.some(b => b.material.format === 'half')) {
+    const local = fitBoard(board.pieces,board.material,state,rotations);
+    const next = local ? currentBoards.map(b => b === board ? local : b)
+      : fitExistingBoards(currentBoards,state,rotations,pieceKey);
+    if (!next) {
+      toast('La búsqueda no encontró cómo girar la pieza con las planchas y restricciones actuales.');
+      return;
+    }
+    const previousIndex = ui.boardIndex;
+    clearAlternatives();
+    setRearrangedBoards(material.id,next,pieceKey);
+    state.rotations = rotations;
+    ui.selected = pieceKey;
+    update();
+    toast(ui.boardIndex !== previousIndex ? 'Pieza girada y movida al tablero ' + (ui.boardIndex + 1) + '.'
+      : local ? 'Pieza girada dentro de este tablero.' : 'Pieza girada. Se reacomodaron los tableros del material.');
     return;
   }
   const changed = optimize([material],includedPieces(state.pieces),state,rotations);
   const currentMissing = state.plan.missing.filter(p => p.material === material.id);
-  if (changed.missing.some(p => !currentMissing.some(a => a.key === p.key))) {
+  if (!changed.boards.some(b => b.pieces.some(p => p.key === pieceKey)) ||
+      changed.missing.some(p => !currentMissing.some(a => a.key === p.key))) {
     toast('El giro dejaría piezas fuera del plan. Revisa el stock, el formato o la orientación.'); return;
   }
   const first = state.plan.boards.findIndex(b => b.material.id === material.id);
   const previousCount = state.plan.boards.filter(b => b.material.id === material.id).length;
   if (changed.boards.length > previousCount && !window.confirm('Girar esta pieza requiere otro tablero. ¿Aplicar el cambio?')) return;
+  clearAlternatives();
   state.plan.boards.splice(first,previousCount,...changed.boards);
   state.plan.missing = state.plan.missing.filter(p => p.material !== material.id).concat(changed.missing);
   state.rotations = rotations;
@@ -2263,7 +2682,7 @@ function checkBackup(value) {
     (m.aliases === undefined || Array.isArray(m.aliases) && m.aliases.every(string)) && ['none','length','width'].includes(m.grain) && (m.half===undefined || validHalf(m.half)) && [m.thickness,m.length,m.width].every(x => x === null || positive(x)) &&
     (m.stock === null || Number.isInteger(m.stock) && m.stock > 0) && price(m.price)));
   check(p.pieces.every(x => (x?.allowRotation === undefined || typeof x.allowRotation === 'boolean') && (x?.included === undefined || typeof x.included === 'boolean') && validId(x?.id) && string(x.code) && string(x.name) && positive(x.length) && positive(x.width) && Number.isSafeInteger(x.quantity) && x.quantity > 0 &&
-    ['auto','length','width'].includes(x.grain) && x.band && edgeKeys.every(k => string(x.band[k])) && Array.isArray(x.pending) && x.pending.every(string) && p.materials.some(m => m.id === x.material)));
+    ['auto','length','width','piece-length','piece-width'].includes(x.grain) && x.band && edgeKeys.every(k => string(x.band[k])) && Array.isArray(x.pending) && x.pending.every(string) && p.materials.some(m => m.id === x.material)));
   check(p.pieces.reduce((s,x) => s+x.quantity,0) <= maxCopies);
   check(p.catalog.every(x => validId(x?.id) && string(x.name) && string(x.vendor) && string(x.unit) && price(x.price)));
   check(p.extras.every(x => validId(x?.id) && positive(x.quantity) && p.catalog.some(item => item.id === x.product)));
@@ -2508,6 +2927,8 @@ const actions = {
   'save-shelf':saveToShelf,
   'open-shelf':openShelf,
   optimize:runCalculation,
+  'plan-previous':()=>{ selectAlternative(ui.alternative - 1); $('[data-act="plan-previous"]')?.focus(); },
+  'plan-next':()=>{ selectAlternative(ui.alternative + 1); $('[data-act="plan-next"]')?.focus(); },
   example:openExample,
   'edit-piece':id => editPiece(state.pieces.find(p => p.id === id)),
   'edit-material':id => editMaterial(state.materials.find(m => m.id === id)),
@@ -2522,6 +2943,8 @@ const actions = {
   'print-list':() => confirmExport(state=>printPlan(state,'list'),false),
   'print-budget':() => printBudget(state),
   'quote-customer':openCustomerQuote,
+  'rearrange-offcut':rearrangeMaterial,
+  'undo-offcut':undoRearrangement,
   'half-board':openHalfBoard,
   'full-board':changeToFull,
   'export-budget':() => exportBudget(state),
@@ -2624,6 +3047,7 @@ $('#workspace').addEventListener('change',event => {
   }
 });
 render();
+
 </script>
 </body>
 </html>
