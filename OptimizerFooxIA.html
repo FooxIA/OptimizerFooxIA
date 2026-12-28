@@ -9,8 +9,8 @@
 
 :root{font-family:"Aptos","Segoe UI",system-ui,sans-serif;color:#182638;background:#f1f4f8;font-synthesis:none;--ink:#182638;--muted:#506075;--line:#d9e1eb;--accent:#1a61e7;--accent-text:#174cba;--surface:#fff;--shadow:0 3px 9px #223b5f0b}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #5998f4;outline-offset:2px}
-.topbar{height:65px;background:#101c2f;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1460px)/2));gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.025em;white-space:nowrap}.brand-icon{display:grid;grid-template-columns:13px 7px;grid-template-rows:8px 10px;gap:2px;background:#3979ef;border-radius:8px;padding:7px}.brand-icon i{background:#fff;border-radius:1px}.brand-icon i:first-child{grid-row:span 2}.saved{color:#d3dce9;font-size:13px;display:flex;gap:8px;align-items:center}.saved i{background:#58d5a4;border-radius:50%;width:7px;height:7px}
-.shell{max-width:1508px;margin:auto;padding:29px 24px 40px}.project-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.project-head>div:first-child{flex:1;min-width:0}.project-label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:4px}.project-name{display:block;border:1px solid transparent;border-radius:7px;background:none;color:var(--ink);font-size:clamp(24px,4vw,34px);font-weight:760;letter-spacing:-.045em;padding:3px 6px 3px 0;width:100%;max-width:660px}.project-name:hover{border-bottom-color:#aebed3}.actions,.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.topbar{height:65px;background:#101c2f;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.025em;white-space:nowrap}.brand-icon{display:grid;grid-template-columns:13px 7px;grid-template-rows:8px 10px;gap:2px;background:#3979ef;border-radius:8px;padding:7px}.brand-icon i{background:#fff;border-radius:1px}.brand-icon i:first-child{grid-row:span 2}.saved{color:#d3dce9;font-size:13px;display:flex;gap:8px;align-items:center}.saved i{background:#58d5a4;border-radius:50%;width:7px;height:7px}
+.shell{padding:29px 24px 40px}.project-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.project-head>div:first-child{flex:1;min-width:0}.project-label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:4px}.project-name{display:block;border:1px solid transparent;border-radius:7px;background:none;color:var(--ink);font-size:clamp(24px,4vw,34px);font-weight:760;letter-spacing:-.045em;padding:3px 6px 3px 0;width:100%;max-width:660px}.project-name:hover{border-bottom-color:#aebed3}.actions,.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .button{border:1px solid #c9d5e4;background:white;color:var(--ink);font-weight:650;border-radius:8px;padding:9px 13px;min-height:40px;white-space:nowrap}.button:hover:not(:disabled){background:#edf4fe;border-color:#99bdfa}.button.primary{background:var(--accent);border-color:var(--accent);color:white}.button.primary:hover:not(:disabled){background:#124fc1;border-color:#124fc1}.button.small{font-size:14px;padding:5px 9px;min-height:33px}.button.danger{color:#a92238}
 .tabs{display:flex;border-bottom:1px solid #ccd7e4;gap:27px;margin-bottom:19px;overflow:auto}.tabs button{padding:10px 2px 13px;background:none;border:0;border-bottom:3px solid transparent;font-size:15px;font-weight:650;color:var(--muted);white-space:nowrap}.tabs button[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent-text)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:18px;align-items:start}.workspace{min-width:0}.side{display:grid;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.card+.card{margin-top:14px}.side .card+.card{margin:0}.card-head{padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.card-head h1,.card-head h2{margin:0;font-size:19px;letter-spacing:-.025em;line-height:1.2}.card-head p{margin:5px 0 0}.card-body{padding:17px 18px}.compact{padding:15px}.compact h2{font-size:16px;margin:0 0 13px}.muted{color:var(--muted)}.small-text{font-size:13px}.field{min-width:0;display:grid;gap:5px;font-size:14px;font-weight:650}.field .muted{font-weight:400}.field input,.field select,td input,td select{width:100%;border:1px solid #c9d4e1;background:white;color:var(--ink);border-radius:6px;padding:7px 8px;min-height:35px}.field input[type=color]{padding:3px}.field input:invalid{border-color:#9d2a3a}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field.wide{grid-column:1/-1}.stack{display:grid;gap:12px}
@@ -18,7 +18,7 @@
 .table-wrap{overflow:auto}.data{border-collapse:collapse;width:100%;font-size:14px;text-align:left}.data th{font-size:13px;color:#415269;background:#f3f6fa;text-align:left;font-weight:720;white-space:nowrap}.data th,.data td{padding:10px 11px;border-bottom:1px solid #e4eaf1;vertical-align:middle}.data tr:last-child td{border-bottom:0}.data tbody tr:nth-child(even){background:#fafcff}.data .num{text-align:right;font-variant-numeric:tabular-nums}.data .tight{white-space:nowrap}.data .name{max-width:290px;overflow-wrap:anywhere;font-weight:630}.material-chip{display:inline-flex;gap:7px;align-items:center;font-size:13px}.material-chip i{width:10px;height:10px;border:1px solid #7c8aa1;border-radius:3px;flex:none;background:var(--swatch)}
 .empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:29px 16px 36px;background:radial-gradient(ellipse at 50% 22%,#edf4ff 0,white 67%)}.empty h2{margin:0;font-size:25px;letter-spacing:-.035em}.empty p{margin:0 0 6px;max-width:38ch}.empty .inline{justify-content:center}.board-illustration{display:grid;grid-template-columns:1.65fr .75fr .65fr;grid-template-rows:1.4fr 1fr .6fr;gap:4px;width:217px;height:122px;padding:7px;border:1px solid #aebfd5;border-radius:7px;background:#f4f8ff;transform:rotate(-5deg);margin:15px 0 22px;box-shadow:10px 14px 22px #537aa137}.board-illustration b{background:#d4e5ff;border:1px solid #94b9f4;border-radius:2px}.board-illustration b:first-child{grid-row:span 2;background:#aecfff}.board-illustration b:nth-child(2){grid-column:span 2}.board-illustration b:nth-child(5){grid-column:span 2}.board-illustration b:last-child{background:repeating-linear-gradient(135deg,#eef4fe,#eef4fe 4px,#dfe8f8 4px,#dfe8f8 6px)}
 .note{background:#eff5ff;border:1px solid #ccddfc;color:#20467c;padding:10px 12px;border-radius:8px;font-size:14px;margin:0}.note.warn{background:#fff5e6;border-color:#f2d6a7;color:#7c4b15}.banner{margin:12px 15px 0}.edge-count{font-weight:650;color:var(--muted)}.pending{color:#874619;font-weight:700}
-.board-picker{padding:12px 17px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.board-picker .chosen{border-color:#1a61e7;background:#eaf2ff;color:#174cba}.board-area{padding:14px;background:#f6f8fc}.board-area canvas{display:block;width:100%;height:auto}.board-info{padding:12px 16px;background:white;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.board-info p{margin:0}.cut-details{padding:13px 17px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}.cut-details .table-wrap{margin-top:10px}.tally{font-variant-numeric:tabular-nums}.budget-total{font-size:24px;font-weight:760;margin:0}.budget-controls{padding:15px 17px;border-bottom:1px solid var(--line)}.budget-controls input,.budget-controls select{max-width:160px}.right{text-align:right}.end{justify-content:flex-end}
+.board-picker{padding:12px 17px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.board-picker .chosen{border-color:#1a61e7;background:#eaf2ff;color:#174cba}.board-area{padding:14px;background:#f6f8fc}.board-area canvas{display:block;width:100%;max-width:1430px;height:auto;margin-inline:auto}.board-info{padding:12px 16px;background:white;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.board-info p{margin:0}.cut-details{padding:13px 17px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}.cut-details .table-wrap{margin-top:10px}.tally{font-variant-numeric:tabular-nums}.budget-total{font-size:24px;font-weight:760;margin:0}.budget-controls{padding:15px 17px;border-bottom:1px solid var(--line)}.budget-controls input,.budget-controls select{max-width:160px}.right{text-align:right}.end{justify-content:flex-end}
 dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 30px);padding:0;border:1px solid var(--line);border-radius:13px;color:var(--ink);box-shadow:0 20px 75px #14294650}dialog::backdrop{background:#101c2f85}.dialog-head{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);align-items:center}.dialog-head h2{font-size:20px;margin:0}.dialog-body{padding:15px 18px}.dialog-actions{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.edge-diagram{display:grid;grid-template-columns:80px 1fr 80px;grid-template-rows:auto 77px auto;gap:5px;align-items:center;text-align:center;color:#225093;font-weight:700}.edge-diagram i{height:100%;border:1px solid #72a0e9;border-radius:5px;background:repeating-linear-gradient(0deg,#dceaff,#dceaff 5px,#d3e4ff 5px,#d3e4ff 6px)}.close{width:35px;height:35px;border:0;background:#edf2f9;border-radius:7px;font-size:21px;color:var(--ink)}
 .toast{position:fixed;max-width:min(580px,calc(100vw - 32px));bottom:18px;right:16px;background:#132640;color:white;border-radius:9px;padding:11px 15px;box-shadow:0 6px 30px #14294640;z-index:3}.print-area{display:none}
 @media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr) 220px;gap:13px}.shell{padding-inline:17px}.data th,.data td{padding-inline:8px}}
@@ -26,7 +26,7 @@ dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 30px);padding
 @media(max-width:460px){.side{grid-template-columns:1fr}.fields.three{grid-template-columns:1fr 1fr}.tabs button{font-size:14px}.edge-diagram{grid-template-columns:44px 1fr 44px}}
 @media print{@page{size:A4 landscape;margin:12mm}body{background:white;font-family:Arial,sans-serif}.topbar,.shell,dialog,.toast{display:none!important}.print-area{display:block;color:#172538;font-size:10pt}.print-area h1{font-size:20pt;margin:0 0 7px}.print-area h2{font-size:14pt;margin:11px 0 6px}.print-area p{margin:5px 0 9px}.print-area table{width:100%;border-collapse:collapse;font-size:9pt}.print-area td,.print-area th{border:1px solid #adb9c7;padding:4px 6px;text-align:left}.print-area thead{display:table-header-group}.print-area tr{break-inside:avoid}.print-board{break-before:page}.print-board canvas{display:block;width:auto;max-width:100%;max-height:120mm;margin:auto;object-fit:contain}.print-board .print-cuts{columns:2;column-gap:12mm;margin:9px 0}.print-cuts li{break-inside:avoid;margin-bottom:3px}}
 
-.site-footer{max-width:1460px;margin:0 auto;padding:17px 24px 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--muted);font-size:14px}.site-footer strong{color:var(--ink)}.site-footer p{margin:5px 0}@media print{.site-footer{display:none}}
+.site-footer{padding:17px 24px 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--muted);font-size:14px}.site-footer strong{color:var(--ink)}.site-footer p{margin:5px 0}@media print{.site-footer{display:none}}
 
 
 /* FooxIA */
@@ -111,12 +111,15 @@ dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 30px);padding
   font-size: .81rem;
   padding: 6px;
 }
-.piece-grid .data td:nth-child(2) { min-width: 150px; }
-.piece-grid .data td:is(:nth-child(3),:nth-child(4),:nth-child(5)) { min-width: 64px; }
-.piece-grid .data td:nth-child(6) { min-width: 150px; }
-.piece-grid .data td:nth-child(n+7):nth-child(-n+10) { min-width: 56px; }
-.piece-grid .data td:is(:nth-child(11),:nth-child(12)) { min-width: 100px; }
-.piece-grid .data td:nth-child(13) { min-width: 132px; }
+@media (min-width: 1320px) {
+  .piece-grid .data td:nth-child(2) { min-width: 150px; }
+  .piece-grid .data td:is(:nth-child(3),:nth-child(4),:nth-child(5)) { min-width: 64px; }
+  .piece-grid .data td:nth-child(6) { min-width: 150px; }
+  .piece-grid .data :is(th,td):nth-child(n+7):nth-child(-n+10) { width: 56px; min-width: 56px; text-align: center; }
+  .piece-grid .data td:is(:nth-child(11),:nth-child(12)) { min-width: 100px; }
+  .piece-grid .data td:nth-child(13) { min-width: 132px; }
+}
+.piece-grid .data input.edge-cell { padding-inline: 4px; font-size: .875rem; font-weight: 650; text-align: center; }
 .piece-grid .data textarea { display: block; min-height: 32px; resize: vertical; }
 .piece-grid input.piece-check { inline-size: 15px; block-size: 15px; padding: 0; }
 .piece-grid .row-actions { flex-wrap: nowrap; gap: 4px; }
@@ -213,6 +216,68 @@ dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 30px);padding
 .piece-orientation { display:block; margin-top:3px; white-space:normal; line-height:1.25; }
 .plan-variants { background:#f2faf8; }
 
+
+.parts-filters { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,.75fr); }
+.parts-card-sort, .part-card-label { display: none; }
+
+@media (width < 1320px) {
+  .parts-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .parts-card-sort { display: flex; align-items: end; gap: 8px; }
+  .parts-card-sort .field { flex: 1; min-width: 0; }
+  .parts-card-sort .button { min-height: 36px; }
+  .piece-grid .table-wrap { overflow: visible; }
+  .piece-grid .data { display: block; min-width: 0; }
+  .piece-grid thead { display: none; }
+  .piece-grid .data tbody {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding: 12px;
+    background: #f3f7fa;
+  }
+  .piece-grid .data tr {
+    display: grid;
+    grid-template-columns: repeat(12,minmax(0,1fr));
+    align-items: start;
+    gap: 9px 6px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .piece-grid .data td {
+    grid-column: span 6;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .part-card-label { display: block; color: var(--muted); font-size: .75rem; font-weight: 650; margin-bottom: 3px; }
+  .piece-grid .data td:nth-child(1) { grid-area: 1 / 1 / 2 / span 2; }
+  .piece-grid .data td:nth-child(2) { grid-area: 1 / 3 / 2 / span 7; }
+  .piece-grid .data td:nth-child(15) { grid-area: 1 / 10 / 2 / span 3; }
+  .piece-grid .data td:is(:nth-child(3),:nth-child(4),:nth-child(5)) { grid-column: span 4; }
+  .piece-grid .data td:nth-child(6) { grid-area: 3 / 1 / 4 / span 9; }
+  .piece-grid .data td:nth-child(14) { grid-area: 3 / 10 / 4 / span 3; }
+  .piece-grid .data td:nth-child(n+7):nth-child(-n+10) { grid-column: span 3; }
+  .piece-grid .data td:nth-child(13) { grid-column: 1 / -1; }
+  .piece-grid .data td:nth-child(1) input,
+  .piece-grid .data td:nth-child(14) input { inline-size: 21px; block-size: 21px; margin-top: 7px; }
+  .piece-grid .data :is(input:not([type=checkbox]),select,textarea) { font-size: 1rem; }
+  .piece-grid .data textarea { min-height: 38px; }
+  .piece-grid .row-actions { min-width: 0; gap: 3px; }
+  .piece-grid .row-actions .piece-action { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 3px; }
+}
+@media (min-width: 720px) and (width < 1320px) {
+  .piece-grid .data tbody { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .filter-bar, .filter-bar.two, .parts-filters { grid-template-columns: minmax(0,1fr); }
+  .tabs { overflow-x: auto; }
+  .tabs button { flex: 0 0 auto; white-space: nowrap; }
+}
+
 </style>
 <script>
 if (location.protocol === 'https:' || location.protocol === 'http:') {
@@ -254,7 +319,7 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
   </div>
 </main>
 <footer class="site-footer">
-  <div><strong>OptimizerFooxIA <span>v1.2.0</span></strong><p>Uso gratuito, incluso para trabajos pagados del taller. Vender la app o sus versiones modificadas, o cobrar por usarlas, requiere autorización de FooxIA.</p></div>
+  <div><strong>OptimizerFooxIA <span>v1.3.0</span></strong><p>Uso gratuito, incluso para trabajos pagados del taller. Vender la app o sus versiones modificadas, o cobrar por usarlas, requiere autorización de FooxIA.</p></div>
 </footer>
 <dialog id="dialog"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -507,13 +572,16 @@ function cutSpace(rect, axis, size, kerf) {
   const span = axis === 'x' ? rect.w : rect.h;
   if (span - size <= EPS) return [rect, null, null];
   const isX = axis === 'x';
-  const keep = { ...rect, [isX ? 'w' : 'h']: size };
+  // The same axis stays in the same phase. A change of axis starts the next phase.
+  const phase = (rect.phase ?? 0) + Number(rect.cutAxis !== axis);
+  const children = {...rect,phase,cutAxis:axis};
+  const keep = { ...children, [isX ? 'w' : 'h']: size };
   const offset = size + kerf;
   const scrap = span - offset > EPS
-    ? { ...rect, [axis]: rect[axis] + offset, [isX ? 'w' : 'h']: span - offset }
+    ? { ...children, [axis]: rect[axis] + offset, [isX ? 'w' : 'h']: span - offset }
     : null;
   return [keep, scrap, {
-    axis, at: rect[axis] + size, from: rect[isX ? 'y' : 'x'],
+    axis, phase, at: rect[axis] + size, from: rect[isX ? 'y' : 'x'],
     to: rect[isX ? 'y' : 'x'] + rect[isX ? 'h' : 'w'],
     band: Math.min(kerf, span - size), size, source: { ...rect }
   }];
@@ -527,6 +595,8 @@ function divide(space, width, height, kerf, verticalFirst) {
 
 const area = r => r.w * r.h;
 const less = (a, b) => a.some((v, i) => v < b[i] - EPS && a.slice(0, i).every((x, j) => Math.abs(x - b[j]) < EPS));
+
+const stripPenalties = [.08,.25,.6,1,2,4];
 
 const usableSpace = (material, trim) => ({x:trim,y:trim,w:material.length - 2 * trim,h:material.width - 2 * trim});
 
@@ -550,10 +620,28 @@ function layout(items, material, settings, rotation, order, rule, bias, preferTu
         if (w > space.w + EPS || h > space.h + EPS) continue;
         for (const vertical of [bias, !bias]) {
           const result = divide(space, w, h, kerf, vertical);
+          if (result.cuts.some(cut => cut.phase > 3)) continue;
+          const mainAxis = board.cuts[0]?.axis ?? (bias ? 'x' : 'y');
+          if (!space.phase && result.cuts.length && result.cuts[0].axis !== mainAxis) continue;
           const largest = Math.max(0, ...result.spaces.map(area));
           const smallGap = Math.min(space.w - w, space.h - h);
           const waste = area(space) - w * h;
-          const score = rule === 0 ? [waste, -largest] : rule === 1 ? [smallGap, -largest, waste] : [boardIndex, waste, -largest];
+          let score;
+          switch (rule) {
+            case 0: score = [waste,-largest]; break;
+            case 1: score = [smallGap,-largest,waste]; break;
+            case 2: score = [boardIndex,waste,-largest]; break;
+            case 3: score = [smallGap,waste,-largest]; break;
+            case 4: score = [-largest,waste]; break;
+            case 5: score = [boardIndex,smallGap,-largest,waste]; break;
+            default: {
+              // Keep full-span space available for more first-phase strips.
+              const cross = mainAxis === 'x' ? 'h' : 'w';
+              const opensCrosscuts = space[cross] >= initial[cross] - EPS && result.cuts[0]?.axis !== mainAxis;
+              const penalty = opensCrosscuts ? area(space) * stripPenalties[rule-6] : 0;
+              score = [waste+penalty,-largest];
+            }
+          }
           if (!best || less(score,best.score)) {
             second = best;
             best = {board,index,...result,turned,score};
@@ -581,6 +669,7 @@ function layout(items, material, settings, rotation, order, rule, bias, preferTu
     board.cuts.push(...best.cuts.map(cut => ({ ...cut, key: item.key })));
     board.pieces.push({ ...item, ...rect, turned });
   }
+  for (const board of boards) board.cuts.sort((a,b) => a.phase - b.phase);
   return { boards, missing, score: [
     missing.length, missing.reduce((sum, p) => sum + p.length * p.width, 0),
     boards.length, boards.reduce((sum, b) => sum + b.cuts.length, 0)
@@ -615,7 +704,7 @@ function bestLayouts(items, material, settings, rotation, limit = 1) {
       alternatives.delete(worst[0]);
     }
   }
-  for (const order of orders) for (const rule of [0,1,2]) for (const bias of [true,false]) {
+  for (const order of orders) for (const rule of limit === 1 ? [0,1,2] : [0,1,2,6,8,10]) for (const bias of [true,false]) {
     consider(layout(items,material,settings,rotation,order,rule,bias));
   }
   if (limit === 1) return [best];
@@ -658,13 +747,14 @@ function fitExistingBoards(boards, settings, rotation, pieceKey) {
   const templates = boards.map(({material},index) => ({
     index,material,spaces:[usableSpace(material,settings.trim)],cuts:[],pieces:[]
   })).sort((a,b) => area(a.spaces[0]) - area(b.spaces[0]));
+  if (templates.some(({spaces:[space]}) => space.w <= 0 || space.h <= 0)) return null;
   const stock = {...boards[0].material,stock:boards.length};
   const orders = [p => p.length * p.width, p => Math.max(p.length,p.width),
     p => Math.min(p.length,p.width), p => p.length + p.width];
-  for (const priority of [true,false]) {
+  for (const priority of pieceKey ? [true,false] : [false]) {
     for (const order of orders) {
       const rank = piece => priority && piece.key === pieceKey ? Infinity : order(piece);
-      for (const rule of [0,2,1]) {
+      for (const rule of pieceKey ? [0,2,1] : [0,2,1,6,8,10]) {
         for (const bias of [true,false]) {
           const plan = layout(items,stock,settings,rotation,rank,rule,bias,!bias,templates);
           if (plan.missing.length || plan.boards.some(board => !board.pieces.length)) continue;
@@ -713,13 +803,24 @@ function consolidate(result, material, settings, rotation) {
 
 function materialLayouts(materials, pieces, settings, rotation, limit) {
   return materials.flatMap(material => {
-    const items = pieces.filter(p => p.material === material.id)
-      .flatMap(p => Array.from({length:p.quantity},(_,copy) => ({...p,key:p.id+'/'+(copy+1),copy:copy+1})));
+    const selected = pieces.filter(p => p.material === material.id);
+    const items = selected.flatMap(p => Array.from({length:p.quantity},(_,copy) => ({...p,key:p.id+'/'+(copy+1),copy:copy+1})));
     if (!items.length) return [];
     const stock = stockForBoard(material);
     const candidates = bestLayouts(items,stock,settings,rotation,limit)
       .map(result => consolidate(result,stock,settings,rotation))
       .sort((a,b) => less(a.score,b.score) ? -1 : less(b.score,a.score) ? 1 : 0);
+    const reference = candidates[0];
+    const target = reference.missing.length ? material.stock : reference.boards.length - 1;
+    if (target > 0 && placedArea(items) <= target * area(usableSpace(stock,settings.trim)) + EPS) {
+      let improved = searchStripPatterns(material,selected,settings,rotation,target);
+      if (!improved && items.length <= 180) {
+        improved = searchStripTree(material,selected,settings,rotation,target,'y') ??
+          searchStripTree(material,selected,settings,rotation,target,'x');
+      }
+      if (improved) candidates.unshift({boards:improved,missing:[],
+        score:[0,0,improved.length,improved.reduce((sum,b)=>sum+b.cuts.length,0)]});
+    }
     const best = candidates[0].score.slice(0,3);
     const seen = new Set();
     return [candidates.filter(result => {
@@ -865,6 +966,331 @@ function rearrangeBoards(boards, settings, rotation = {}, {seed = 1, seen = new 
     }
   }
   return winner;
+}
+
+
+// Search for complete guillotine plans under a fixed stock limit, yielding to the UI.
+async function searchFewerBoards(material, pieces, settings, rotation, limit, {active = () => true, seed = 4229, timeMs = 32000} = {}) {
+  const stock = {...stockForBoard(material),stock:limit};
+  const items = pieces.flatMap(p => Array.from({length:p.quantity},(_,i) => ({...p,key:p.id+'/'+(i+1),copy:i+1})));
+  const usable = usableSpace(stock,settings.trim);
+  if (limit < 1 || !items.length || placedArea(items) > limit * area(usable) + EPS) return null;
+  const strips = searchStripPatterns(material,pieces,settings,rotation,limit);
+  if (strips) return strips;
+  if (items.length <= 180) {
+    for (const axis of ['y','x']) {
+      if (!active()) return null;
+      const plan = searchStripTree(material,pieces,settings,rotation,limit,axis);
+      if (plan) return plan;
+    }
+  }
+  const orders = [p => p.length*p.width, p => Math.max(p.length,p.width),
+    p => Math.min(p.length,p.width), p => p.length+p.width];
+  const deadline = performance.now() + timeMs;
+  let batchEnd = performance.now() + 24;
+  const draw = () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const pool = [];
+  for (let trial = 0; trial < 45000 && performance.now() < deadline; trial++) {
+    if (performance.now() >= batchEnd) {
+      await new Promise(resolve => setTimeout(resolve,0));
+      if (!active()) return null;
+      batchEnd = performance.now() + 24;
+    }
+    if (trial % 3500 === 0) pool.length = 0;
+    const parent = pool.length && trial % 8 !== 0 ? pool[Math.floor(draw() * pool.length)] : null;
+    const order = parent ? [...parent.order] : items.map(p => [p,orders[trial%4](p) * (.6 + .8*draw())])
+      .sort((a,b) => b[1]-a[1]).map(([piece])=>piece);
+    const rule = parent && draw() < .96 ? parent.rule : Math.floor(draw()*(6+stripPenalties.length));
+    const bias = parent && draw() < .96 ? parent.bias : draw() < .5;
+    const alternate = new Set(parent?.alternate);
+    if (parent) {
+      if (parent.missing && draw() < .22) {
+        const from = order.findIndex(p => p.key === parent.missing);
+        order.splice(Math.floor(draw()*order.length),0,order.splice(from,1)[0]);
+      }
+      const mutations = 1 + Math.floor(draw()*4);
+      for (let i = 0; i < mutations; i++) {
+        const a = Math.floor(draw()*order.length), b = Math.floor(draw()*order.length);
+        const change = draw();
+        if (change < .4) [order[a],order[b]] = [order[b],order[a]];
+        else if (change < .8) order.splice(b,0,order.splice(a,1)[0]);
+        else if (!alternate.delete(order[a].key)) alternate.add(order[a].key);
+      }
+    }
+    const ranks = new Map(order.map((p,i)=>[p.key,-i]));
+    const result = layout(items,stock,settings,rotation,p=>ranks.get(p.key),rule,bias,!bias,[],p=>alternate.has(p.key));
+    if (!result.missing.length) return result.boards.map(b=>({...b,material:stockForBoard(material)}));
+    const loss = placedArea(result.missing);
+    if (result.missing.length === 1 && (!pool.length || loss < pool.at(-1).loss || trial % 20 === 0)) {
+      const [pending] = result.missing;
+      for (const [i,board] of result.boards.entries()) {
+        const fit = fitBoard([...board.pieces,{...pending,reason:undefined}],stock,settings,rotation);
+        if (!fit) continue;
+        result.boards[i] = fit;
+        return result.boards.map(b=>({...b,material:stockForBoard(material)}));
+      }
+    }
+    if (pool.some(entry=>entry.loss===loss)) continue;
+    pool.push({loss,order,rule,bias,alternate,missing:result.missing[0].key});
+    pool.sort((a,b)=>a.loss-b.loss);
+    if (pool.length>15) pool.pop();
+  }
+  return null;
+}
+
+
+// Reserve the half as stock before packing, so pieces can move across all formats.
+function searchWithHalfSheet(material,pieces,settings,rotation,fullCount,half) {
+  const full = stockForBoard(material);
+  const halfSheet = stockForBoard({...material,half},'half');
+  const formats = [halfSheet,...Array.from({length:fullCount},()=>full)];
+  const templates = formats.map(m=>({material:m,pieces:[],cuts:[],spaces:[usableSpace(m,settings.trim)]}));
+  if (templates.some(({spaces:[space]})=>space.w<=0 || space.h<=0)) return null;
+  const items = pieces.flatMap(p=>Array.from({length:p.quantity},(_,i)=>({...p,key:p.id+'/'+(i+1),copy:i+1})));
+  if (placedArea(items)>templates.reduce((sum,b)=>sum+area(b.spaces[0]),0)) return null;
+  const orders = [p=>p.length*p.width,p=>Math.max(p.length,p.width),p=>Math.min(p.length,p.width),p=>p.length+p.width];
+  const stock = {...full,stock:templates.length};
+  let best = null;
+  let score = null;
+  for (const rule of [6,7,8,9,10,11,0,1,2]) {
+    for (const [i,order] of orders.entries()) for (const bias of [true,false]) {
+      const plan = layout(items,stock,settings,rotation,order,rule,bias,i===0,templates);
+      if (plan.missing.length) continue;
+      const boards = plan.boards.filter(b=>b.pieces.length);
+      const quantity = boards.reduce((sum,b)=>sum+(b.material.format==='half'?.5:1),0);
+      const candidate = [quantity,...offcutScore(boards),plan.score[3]];
+      if (!score || less(candidate,score)) {
+        best = boards;
+        score = candidate;
+      }
+    }
+  }
+  return best;
+}
+
+
+// Build strip patterns before assigning them to stock. Their widths may grow during
+// the search: a cell can hold several pieces of a common length after crosscutting.
+function formStrips(items, material, settings, rotation, axis, weight, kerf) {
+  const usable = usableSpace(material,settings.trim);
+  const across = axis === 'x' ? 'w' : 'h', along = axis === 'x' ? 'h' : 'w';
+  const patterns = [];
+  for (const piece of items) {
+    let best;
+    const allowed = orientations(piece,material).filter(turn=>rotation[piece.key]===undefined || rotation[piece.key]===turn);
+    for (const turned of allowed) {
+      const w=turned ? piece.width : piece.length, h=turned ? piece.length : piece.width;
+      const run=along==='w' ? w : h, depth=across==='w' ? w : h;
+      if (run > usable[along]+EPS || depth > usable[across]+EPS) continue;
+      const consider = (strip,cell) => {
+        const occupied = cell ? cell.depth + kerf + depth : depth;
+        const length = cell ? strip.length : strip.length + run + (strip.cells.length ? kerf : 0);
+        const thickness = Math.max(strip.thickness,occupied);
+        if (length > usable[along]+EPS || thickness > usable[across]+EPS) return;
+        const filled = thickness*length - strip.thickness*strip.length;
+        const extra = thickness - strip.thickness;
+        const score = [filled*(1-weight) + weight*extra*usable[along], extra, -length];
+        if (!best || less(score,best.score)) best={strip,cell,length,thickness,occupied,run,depth,turned,score};
+      };
+      for (const strip of patterns) {
+        for (const cell of strip.cells) if (Math.abs(cell.run-run)<EPS) consider(strip,cell);
+        consider(strip,null);
+      }
+      consider({length:0,thickness:0,cells:[]},null);
+    }
+    if (!best) return null;
+    const {strip,cell,length,thickness,occupied,run,depth,turned}=best;
+    if (!strip.cells.length) patterns.push(strip);
+    strip.length=length;
+    strip.thickness=thickness;
+    const part={piece,depth,turned};
+    if (cell) {
+      cell.parts.push(part);
+      cell.depth=occupied;
+    } else strip.cells.push({run,depth,parts:[part]});
+  }
+  return patterns.sort((a,b)=>b.thickness-a.thickness);
+}
+
+function placeStrips(patterns, span, kerf, maxBoards) {
+  const total=patterns.reduce((sum,strip)=>sum+strip.thickness+kerf,0);
+  const capacity=span+kerf;
+  const lower=Math.ceil((total-EPS)/capacity);
+  if (lower>maxBoards) return null;
+  for (let count=lower;count<=maxBoards;count++) {
+    const bins=Array.from({length:count},()=>({left:capacity,strips:[]}));
+    let nodes=0;
+    function pack(i) {
+      if (i===patterns.length) return true;
+      if (++nodes>1200) return false;
+      const strip=patterns[i], size=strip.thickness+kerf, tested=new Set();
+      for (const bin of bins) {
+        const remaining=Math.round(bin.left*1e5);
+        if (size>bin.left+EPS || tested.has(remaining)) continue;
+        tested.add(remaining);
+        bin.left-=size;
+        bin.strips.push(strip);
+        if (pack(i+1)) return true;
+        bin.strips.pop();
+        bin.left+=size;
+      }
+      return false;
+    }
+    if (pack(0)) return bins.filter(b=>b.strips.length);
+  }
+  return null;
+}
+
+function drawStripPlan(bins, material, settings, axis) {
+  const perpendicular=axis==='x' ? 'y' : 'x';
+  return bins.map(bin=>{
+    let remainder=usableSpace(material,settings.trim);
+    const board={material,pieces:[],cuts:[],spaces:[]};
+    function cut(rect,direction,size) {
+      const [keep,rest,operation]=cutSpace(rect,direction,size,settings.kerf);
+      if (operation) board.cuts.push(operation);
+      return [keep,rest];
+    }
+    for (const strip of bin.strips) {
+      let band;
+      [band,remainder]=cut(remainder,axis,strip.thickness);
+      for (const cell of strip.cells) {
+        let block;
+        [block,band]=cut(band,perpendicular,cell.run);
+        for (const {piece,depth,turned} of cell.parts) {
+          let part;
+          [part,block]=cut(block,axis,depth);
+          board.pieces.push({...piece,...part,turned});
+        }
+        if (block) board.spaces.push(block);
+      }
+      if (band) board.spaces.push(band);
+    }
+    if (remainder) board.spaces.push(remainder);
+    board.cuts.sort((a,b)=>a.phase-b.phase);
+    return board;
+  });
+}
+
+function searchStripPatterns(material,pieces,settings,rotation={},limit=Infinity,trials=64) {
+  const stock=stockForBoard(material);
+  const items=pieces.flatMap(p=>Array.from({length:p.quantity},(_,i)=>({...p,key:p.id+'/'+(i+1),copy:i+1})));
+  if (!items.length) return null;
+  const usable=usableSpace(stock,settings.trim);
+  if (usable.w<=0 || usable.h<=0) return null;
+  const orders=[p=>p.length*p.width,p=>Math.max(p.length,p.width),p=>Math.min(p.length,p.width),p=>p.length+p.width];
+  let seed=1291, winner=null, score=null;
+  for (let trial=0;trial<trials;trial++) {
+    const axis=trial%2 ? 'x' : 'y';
+    const weight=[.15,.4,.66,.9][Math.floor(trial/8)%4];
+    const order=orders[Math.floor(trial/2)%4];
+    const sorted=items.map(p=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return {p,rank:order(p)*(trial<32 ? 1 : .65+.7*seed/4294967296)};
+    }).sort((a,b)=>b.rank-a.rank).map(row=>row.p);
+    const strips=formStrips(sorted,stock,settings,rotation,axis,weight,settings.kerf);
+    if (!strips) continue;
+    const cap=Math.min(limit,stock.stock ?? Infinity,winner?.length ?? Infinity,strips.length);
+    const bins=placeStrips(strips,axis==='x'?usable.w:usable.h,settings.kerf,cap);
+    if (!bins) continue;
+    const candidate=drawStripPlan(bins,stock,settings,axis);
+    // Exact fits can omit a conceptual phase. Keep a single axis for each actual stage.
+    if (candidate.some(b=>b.cuts.some(c=>c.phase>3 || c.axis!==(c.phase%2 ? b.cuts[0].axis : b.cuts[0].axis==='x'?'y':'x')))) continue;
+    const next=[candidate.length,...offcutScore(candidate),candidate.reduce((n,b)=>n+b.cuts.length,0)];
+    if (!score || less(next,score)) { winner=candidate;score=next; }
+    if (winner.length===limit) break;
+  }
+  return winner;
+}
+
+
+// Walk partial cutting trees. Each insertion extends a block, starts the next
+// block in the strip, starts a strip, or starts a sheet.
+function searchStripTree(material,pieces,settings,rotation,limit,axis,beamWidth=60) {
+  const stock=stockForBoard(material), space=usableSpace(stock,settings.trim), kerf=settings.kerf;
+  const across=axis==='x'?space.w:space.h, along=axis==='x'?space.h:space.w;
+  const types=new Map();
+  let total=0;
+  for (const p of pieces) for (let i=1;i<=p.quantity;i++) {
+    const key=p.id+'/'+i;
+    const turns=orientations(p,stock).filter(turn=>rotation[key]===undefined || rotation[key]===turn);
+    const signature=[p.length,p.width,...turns].join('/');
+    if (!types.has(signature)) {
+      types.set(signature,{copies:[],sizes:turns.map(turned=>{
+        const w=turned?p.width:p.length,h=turned?p.length:p.width;
+        return {run:axis==='x'?h:w,depth:axis==='x'?w:h,turned};
+      }),area:p.length*p.width});
+    }
+    types.get(signature).copies.push({...p,key,copy:i});
+    total++;
+  }
+  const groups=[...types.values()];
+  if (!total || limit<1 || groups.some(g=>!g.sizes.some(s=>s.run<=along+EPS && s.depth<=across+EPS))) return null;
+  const sheet=along*across;
+  const slack=limit*sheet-groups.reduce((sum,g)=>sum+g.area*g.copies.length,0);
+  if (slack < -EPS) return null;
+  const weights=groups.map((_,i)=>((Math.imul(i+5453,1393144967) ^ Math.imul(i+17169,i*306258319))>>>0));
+  const root={sheet:0,y:0,w:0,h:0,run:0,depth:0,area:0,hash:0,used:Uint16Array.from(groups,()=>0)};
+  let frontier=[root];
+  for (let level=0;level<total;level++) {
+    const next=[];
+    for (const parent of frontier) for (const [g,type] of groups.entries()) {
+      const index=parent.used[g];
+      if (index===type.copies.length) continue;
+      for (const s of type.sizes) {
+        for (let move=0;move<4;move++) {
+          if ((!level && move!==2) || (level && move===0 && Math.abs(s.run-parent.run)>EPS)) continue;
+          const n=parent.sheet+Number(move===3);
+          if (n>=limit) continue;
+          const y=move===3 ? 0 : move===2 && level ? parent.y+parent.h+kerf : parent.y;
+          const w=move>=2 ? s.run : move===1 ? parent.w+kerf+s.run : parent.w;
+          const depth=move===0 ? parent.depth+kerf+s.depth : s.depth;
+          const h=move>=2 ? depth : Math.max(depth,parent.h);
+          if (w>along+EPS || y+h>across+EPS) continue;
+          const area=parent.area+type.area;
+          const dead=n*sheet+y*along+w*h-area;
+          if (dead>slack+EPS) continue;
+          const score=dead/area;
+          next.push({parent,g,index,move,part:{piece:type.copies[index],depth:s.depth,turned:s.turned},
+            sheet:n,y,w,h,run:s.run,depth,area,hash:(parent.hash+weights[g])>>>0,score});
+        }
+      }
+    }
+    if (!next.length) return null;
+    next.sort((a,b)=>a.score-b.score);
+    frontier=[];
+    const seen=new Set();
+    for (const node of next) {
+      const signature=[node.hash,node.sheet,node.y,node.w,node.h,node.run,node.depth].join('/');
+      if (seen.has(signature)) continue;
+      seen.add(signature);
+      node.used=node.parent.used.slice();
+      node.used[node.g]++;
+      frontier.push(node);
+      if (frontier.length>=beamWidth) break;
+    }
+  }
+  const moves=[];
+  for (let node=frontier[0];node.parent;node=node.parent) moves.push(node);
+  const bins=[];
+  let strip,cell;
+  for (const node of moves.reverse()) {
+    if (!bins.length || node.move===3) bins.push({strips:[]});
+    if (node.move>=2) {
+      strip={thickness:node.h,cells:[]};
+      bins.at(-1).strips.push(strip);
+    }
+    if (node.move>=1) {
+      cell={run:node.run,parts:[]};
+      strip.cells.push(cell);
+    }
+    strip.thickness=node.h;
+    cell.parts.push(node.part);
+  }
+  return drawStripPlan(bins,stock,settings,axis);
 }
 
 
@@ -1417,7 +1843,7 @@ function labelsFor(piece) {
     ? [[piece.band.A1,'top'],[piece.band.A2,'bottom'],[piece.band.L2,'left'],[piece.band.L1,'right']]
     : [[piece.band.L1,'top'],[piece.band.L2,'bottom'],[piece.band.A1,'left'],[piece.band.A2,'right']];
 }
-function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false, frame = board.material} = {}) {
+function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false, stripsOnly = false, frame = board.material} = {}) {
   const padding = 40;
   const { length, width, grain } = board.material;
   const scale = Math.min(1050 / frame.length, 700 / frame.width);
@@ -1434,8 +1860,8 @@ function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false,
   for (let i = -h; i < w; i += 12) {
     ctx.beginPath(); ctx.moveTo(i, h); ctx.lineTo(i + h, 0); ctx.stroke();
   }
-  if (showOffcuts) drawOffcuts(ctx,board,scale);
-  for (const p of board.pieces) {
+  if (showOffcuts && !stripsOnly) drawOffcuts(ctx,board,scale);
+  for (const p of stripsOnly ? [] : board.pieces) {
     const x = p.x * scale, y = p.y * scale, pw = p.w * scale, ph = p.h * scale;
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, pw, ph); ctx.clip();
     ctx.fillStyle = p.key === selected ? '#8dbafd' : palette[(p.colorIndex ?? 0) % palette.length];
@@ -1474,10 +1900,11 @@ function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false,
     }
     ctx.restore();
   }
-  if (showCuts) board.cuts.forEach((cut, i) => {
+  if (showCuts || stripsOnly) board.cuts.forEach((cut, i) => {
+    if (stripsOnly && cut.phase !== 1) return;
     const z = (cut.at + cut.band / 2) * scale, start = cut.from * scale, finish = cut.to * scale;
     const a = cut.axis === 'x' ? [z, start] : [start, z], b = cut.axis === 'x' ? [z, finish] : [finish, z];
-    ctx.strokeStyle = '#142c568c'; ctx.lineWidth = 1;
+    ctx.strokeStyle = stripsOnly ? '#124d48' : '#142c568c'; ctx.lineWidth = stripsOnly ? 2 : 1;
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
     if (finish - start > 23) {
       const x = a[0] + (cut.axis === 'x' ? 0 : 10), y = a[1] + (cut.axis === 'x' ? 10 : 0);
@@ -1491,6 +1918,7 @@ function diagram(canvas, board, selected, {showCuts = true, showOffcuts = false,
   ctx.save(); ctx.translate(-12, h / 2); ctx.rotate(-Math.PI / 2);
   ctx.fillText(fmt(width) + ' mm' + (grain === 'width' ? '  ·  Veta ↔' : ''), 0, 0); ctx.restore();
   return event => {
+    if (stripsOnly) return undefined;
     const rect = canvas.getBoundingClientRect();
     const x = ((event.clientX - rect.left) * canvas.width / rect.width - insetX) / scale;
     const y = ((event.clientY - rect.top) * canvas.height / rect.height - insetY) / scale;
@@ -1555,7 +1983,12 @@ function rotationStatus(piece, material) {
   if (piece.length === piece.width) return 'Pieza cuadrada';
   return piece.allowRotation === false ? 'Giro libre desactivado' : '';
 }
-const edgeText = (p, key) => '<span class="tight">' + esc(p.band[key] || '—') + '</span>';
+function compactEdge(value) {
+  if (/^(d|delgad[oa])$/i.test(value)) return 'D';
+  if (/^(g|grues[oa])$/i.test(value)) return 'G';
+  return value;
+}
+const edgeText = (p, key) => '<span class="tight">' + esc(compactEdge(p.band[key]) || '—') + '</span>';
 const taperInfo = '<div class="edge-diagram" aria-label="L1 arriba, L2 abajo, A1 izquierda, A2 derecha"><span></span><span>L1</span><span></span><span>A1</span><i></i><span>A2</span><span></span><span>L2</span></div>';
 
 
@@ -1586,18 +2019,28 @@ function renderParts(state, ui) {
   const review = pending ? button('Revisar códigos (' + pending + ')','edge-review','small') : '';
   const actions = review + (state.pieces.length ? button('PDF solo lista','print-list','small') : '') +
     button('Plantilla Excel','template','small') + button('+ Añadir pieza','edit-piece','small primary');
-  const intro = head('Despiece','Edita las celdas y pulsa un encabezado para ordenar. Girar permite probar 90° si la veta lo permite. Medidas en mm.',actions);
+  const intro = head('Despiece','Edita las celdas y pulsa un encabezado para ordenar. El giro depende de la veta y la orientación. Medidas en mm. D = delgado, G = grueso.',actions);
   if (!state.pieces.length) return card(intro + empty('Empieza con tu lista de piezas', 'Importa tu archivo de Sistema Matriz, OpenCutList o Excel. También puedes añadir piezas a mano.', button('Importar despiece','import','primary') + button('Probar con un ejemplo','example'),true));
   const f = ui.filters, results = visibleParts(state,ui);
-  const filter = '<div class="filter-bar">' +
+  const columns = [
+    ['Incluir',''],['Pieza','name'],['Largo','length'],['Ancho','width'],['Cant.','quantity'],
+    ['Material','material'],['L1',''],['L2',''],['A1',''],['A2',''],['Ranurado','groove'],
+    ['Abisagrado','hinges'],['Observaciones','operations'],['Girar',''],['Acciones','']
+  ];
+  const sortChoices = [['','Orden de entrada'],...columns.filter(([,key])=>key).map(([label,key])=>[key,label])];
+  const sort = '<div class="parts-card-sort">' +
+    field('Ordenar por',selectRows('partSort',sortChoices,f.partSort)) +
+    (f.partSort ? button(f.partDesc ? 'Descendente' : 'Ascendente','sort-parts','small',f.partSort) : '') + '</div>';
+  const filter = '<div class="filter-bar parts-filters">' +
     field('Buscar pieza',findRows('partQuery',f.partQuery,'Pieza, material o trabajo de taller')) +
     field('Material',selectRows('partMaterial',[['','Todos los materiales'],...state.materials.map(m=>[m.id,materialLabel(m)])],f.partMaterial)) +
-    field('Incluir',selectRows('partState',[['','Todas'],['active','Incluidas'],['excluded','Excluidas']],f.partState)) +
+    field('Incluir',selectRows('partState',[['','Todas'],['active','Incluidas'],['excluded','Excluidas']],f.partState)) + sort +
     '</div><div class="filter-status"><span>' + results.length + ' de ' + state.pieces.length + ' filas · ' + active.reduce((n,p)=>n+p.quantity,0) + ' piezas incluidas</span><label class="check-label"><input type="checkbox" id="toggleVisible" data-visible-check aria-label="Incluir todas las filas filtradas"' +
     (results.length && results.every(p => p.included !== false) ? ' checked' : '') + (!results.length ? ' disabled' : '') +
     '> Incluir filas filtradas</label></div>';
   const banner = pending ? '<div class="banner">' + note('Revisa los cantos pendientes antes de exportar la orden final.',true) + '</div>' : '';
   const materials = state.materials.map(m => [m.id,materialLabel(m)]);
+  const cardLabels = columns.map(([label])=>label === 'Cant.' ? 'Cantidad' : label);
   const rows = results.map(p => {
     const enabled = p.included !== false;
     const orientation = pieceOrientation(p,state.materials.find(m => m.id === p.material));
@@ -1605,25 +2048,26 @@ function renderParts(state, ui) {
     const attrs = (name,label,more='') => 'data-part-field="' + name + '" aria-label="' + label + ' de ' + esc(p.code) + '" ' + more;
     const text = (key,label,more) => input(key,p[key],attrs(key,label,more));
     const size = key => number(key,p[key],attrs(key,key === 'length' ? 'Largo' : 'Ancho','min="0.01" max="30000" step="any" required'));
-    const row = cells([
+    const fields = [
       status,
       text('name','Nombre','required maxlength="120"') + (p.pending.length ? '<span class="pending small-text">' + esc(p.pending.join(' / ')) + '</span>' : ''),
       size('length'), size('width'), number('quantity',p.quantity,attrs('quantity','Cantidad','min="1" max="800" step="1" required')),
       select('material',materials,p.material,attrs('material','Material')) + (orientation ? '<small class="muted piece-orientation">' + esc(orientation) + '</small>' : ''),
-      ...edgeKeys.map(key => input(key,p.band[key],attrs(key,key,'list="inline-edges" placeholder="—" maxlength="60"'))),
+      ...edgeKeys.map(key => input(key,compactEdge(p.band[key]),attrs(key,key,'class="edge-cell" placeholder="—" maxlength="60"'))),
       text('groove','Ranurado','maxlength="120" placeholder="—"'),
       text('hinges','Abisagrado','maxlength="120" placeholder="—"'),
       '<textarea name="operations" rows="1" maxlength="500" ' + attrs('operations','Observaciones') + '>' + esc(p.operations) + '</textarea>',
       '<input type="checkbox" class="piece-check" name="allowRotation" ' + attrs('allowRotation','Permitir giro cuando la veta lo permita') + (p.allowRotation === false ? '' : ' checked') + '>',
       '<div class="inline row-actions">' + pieceAction('Editar pieza','edit-piece',p.id) +
       pieceAction('Eliminar pieza','delete-piece',p.id) + '</div>'
-    ]);
-    return row.replace('<tr>','<tr data-part="' + esc(p.id) + '"' + (enabled ? '' : ' class="excluded"') + '>');
+    ];
+    return '<tr data-part="' + esc(p.id) + '"' + (enabled ? '' : ' class="excluded"') + '>' +
+      fields.map((content,index) => '<td><span class="part-card-label" aria-hidden="true">' +
+        esc(cardLabels[index]) + '</span>' + content + '</td>').join('') + '</tr>';
   });
-  const labels = ['Incluir','Pieza','Largo','Ancho','Cant.','Material','L1','L2','A1','A2','Ranurado','Abisagrado','Observaciones','Girar','Acciones'];
-  const keys = ['','name','length','width','quantity','material','','','','','groove','hinges','operations'];
+  const labels = columns.map(([label])=>label), keys = columns.map(([,key])=>key);
   return card(intro + banner + filter + (rows.length ?
-    '<div class="piece-grid"><datalist id="inline-edges"><option value="Delgado"><option value="Grueso"></datalist>' +
+    '<div class="piece-grid">' +
       table(labels,rows,{keys,key:f.partSort,desc:f.partDesc}) + '</div>' :
     empty('Sin coincidencias','Cambia la búsqueda o los filtros para ver otras piezas.',button('Limpiar filtros','clear-parts','small'))));
 }
@@ -1648,7 +2092,7 @@ function renderMaterials(state, ui) {
   ]))) : empty('Sin coincidencias','Cambia la búsqueda para ver otros tableros.','')));
 }
 function cutText(c) {
-  return (c.axis === 'x' ? 'Vertical, X ' : 'Horizontal, Y ') + fmt(c.at) + ' mm · de ' + fmt(c.from) + ' a ' + fmt(c.to) + ' mm';
+  return 'Fase ' + c.phase + ' · ' + (c.axis === 'x' ? 'Vertical, X ' : 'Horizontal, Y ') + fmt(c.at) + ' mm · de ' + fmt(c.from) + ' a ' + fmt(c.to) + ' mm';
 }
 function cutsTable(cuts) {
   return table(['Orden','Posición en el plano','Tablero o retazo (mm)','Medida conservada'], cuts.map((c,i) => cells([i + 1, cutText(c), c.source ? dimensions(c.source.w,c.source.h) : '—', fmt(c.size) + ' mm'])));
@@ -1661,7 +2105,7 @@ function offcutList(board) {
 function renderPlan(state, ui) {
   const plan = state.plan;
   const actions = (state.pieces.length ? button('PDF solo lista','print-list','small') : '') + (plan?.boards.length ? button('PDF lista y planos','print','small primary') + button('PDF solo planos','print-graphic','small') + button('Exportar Excel','export','small') : '');
-  const title = head('Plano de corte', 'Guillotina libre. Cada corte atraviesa el tablero o el retazo de ese paso.', actions);
+  const title = head('Plano de corte', 'Corte por fases. Primero franjas completas, después cortes transversales y ajustes finales.', actions);
   if (!plan) return card(title + empty('Todavía no hay un plano', 'Completa las medidas del tablero y optimiza el despiece.', button('Optimizar cortes','optimize','primary'), true));
   const missing = plan.missing.length ? '<div class="banner stack">' + note(plan.missing.length + ' piezas quedaron fuera. Revisa el formato, la veta o el stock antes de generar la orden.', true)
     + '<details><summary>Ver piezas pendientes</summary>' + table(['ID','Pieza','Medida','Motivo'], plan.missing.map(p => cells([esc(p.code),'#' + p.copy + ' ' + esc(p.name),dimensions(p.length,p.width),esc(p.reason)]))) + '</details></div>' : '';
@@ -1677,7 +2121,9 @@ function renderPlan(state, ui) {
       button('Siguiente acomodo','plan-next','small primary') + '</div>' : '') + '</div>' : '';
   const half = board.material.format === 'half';
   const label = '<div class="inline">' + materialChip(board.material) + (half ? '<strong class="half-tag">Media plancha</strong>' : '') + '<span class="muted small-text">' + dimensions(board.material.length,board.material.width) + ' mm · ' + fmt(Math.round(percent(board)*1000)/10) + '% aprovechado · ' + esc(grainLabel(board.material.grain)) + '</span></div>';
-  const rearrange = button('Reacomodar','rearrange-offcut','small primary') +
+  const canReduce = plan.boards.filter(b => b.material.id === board.material.id).length > 1;
+  const rearrange = button('Reacomodar','rearrange-offcut','small') +
+    (canReduce ? button('Reducir planchas','reduce-boards','small primary') : '') +
     (ui.offcutUndo ? button('Deshacer reacomodo','undo-offcut','small') : '');
   const conversion = button(half ? 'Editar media plancha' : 'Convertir a media plancha','half-board','small') + (half ? button('Volver a plancha completa','full-board','small') : '');
   let selected = '<p class="muted small-text">Selecciona una pieza en el plano o en la lista.</p>';
@@ -1687,8 +2133,10 @@ function renderPlan(state, ui) {
     esc(p.code), esc(p.name) + (p.quantity > 1 ? ' · copia ' + p.copy : ''), dimensions(p.length,p.width),
     ...edgeKeys.map(key => edgeText(p,key)), esc(p.groove || '—'), esc(p.hinges || '—'), '<span class="workshop-note">' + esc(p.operations || '—') + '</span>', button(p.key === ui.selected ? 'Seleccionada' : 'Seleccionar','select-piece','small',p.key)
   ]))) + '</details>';
-  return card(title + '<div class="banner">' + note(estimateNotice) + '</div>' + missing + variants + '<div class="board-info"><p class="muted small-text">Prueba otra distribución en todos los tableros del material.</p><div class="inline">' + rearrange + '</div></div>' + tabs + '<div class="board-info">' + label + '<div class="inline">' + conversion + button(ui.showCuts ? 'Ocultar cortes' : 'Mostrar cortes','toggle-cuts','small')
-+ '<label class="check-label offcuts-toggle"><input type="checkbox" id="showOffcuts"' + (ui.showOffcuts ? ' checked' : '') + '> Mostrar sobrantes</label></div></div>'
+  return card(title + '<div class="banner">' + note(estimateNotice) + '</div>' + missing + variants + '<div class="board-info"><p class="muted small-text">Prueba otra distribución en todos los tableros del material.</p><div class="inline">' + rearrange + '</div></div>' + tabs + '<div class="board-info">' + label + '<div class="inline">' + conversion +
+    button(ui.stripsOnly ? 'Ver plano completo' : 'Ver franjas iniciales','toggle-strips','small') +
+    (ui.stripsOnly ? '' : button(ui.showCuts ? 'Ocultar cortes' : 'Mostrar cortes','toggle-cuts','small'))
++ (ui.stripsOnly ? '' : '<label class="check-label offcuts-toggle"><input type="checkbox" id="showOffcuts"' + (ui.showOffcuts ? ' checked' : '') + '> Mostrar sobrantes</label>') + '</div></div>'
     + '<div class="board-area"><canvas id="diagram" aria-label="Diagrama del tablero. Debajo está la lista de piezas seleccionables."></canvas></div>'
     + '<div class="board-info">' + selected + '</div><div class="board-info small-text muted">Marcas de canto en el plano · Verde: delgado · Morado: grueso · Marrón: otro</div>'
     + (ui.showOffcuts ? '<section class="cut-details offcuts-list"><h2>Medidas de los sobrantes</h2><p class="muted small-text">Retazos que quedan después de descontar el disco y el refilado. Los más pequeños también aparecen en esta lista.</p>' + offcutList(board) + '</section>' : '')
@@ -1861,8 +2309,8 @@ function exportPlan(state) {
       ...boards.map((board,i) => [i+1,board.material.format === 'half' ? 'Media plancha' : 'Plancha completa',board.material.name,board.material.color,board.material.thickness,board.material.length,board.material.width,board.pieces.length,Math.round(percent(board)*10000)/100,state.kerf,state.trim])]},
     {name:'Piezas por tablero',rows:[['Tablero','ID','Pieza','Copia','Giro','X (mm)','Y (mm)','Lado horizontal (mm)','Lado vertical (mm)','L1','L2','A1','A2','Ranurado','Abisagrado','Observaciones'],
       ...boards.flatMap((board,i) => board.pieces.map(p => [i+1,p.code,p.name,p.copy,p.turned ? '90°' : '0°',p.x,p.y,p.w,p.h,...edgeKeys.map(key => p.band[key]),...workshopValues(p)]))]},
-    {name:'Orden de cortes',rows:[['Tablero','Orden','Dirección','Posición (mm)','Desde (mm)','Hasta (mm)','Largo del retazo (mm)','Ancho del retazo (mm)','Medida conservada (mm)'],
-      ...boards.flatMap((board,i) => board.cuts.map((c,j) => [i+1,j+1,c.axis === 'x' ? 'Vertical (X)' : 'Horizontal (Y)',c.at,c.from,c.to,c.source?.w ?? '',c.source?.h ?? '',c.size]))]},
+    {name:'Orden de cortes',rows:[['Tablero','Orden','Fase','Dirección','Posición (mm)','Desde (mm)','Hasta (mm)','Largo del retazo (mm)','Ancho del retazo (mm)','Medida conservada (mm)'],
+      ...boards.flatMap((board,i) => board.cuts.map((c,j) => [i+1,j+1,c.phase,c.axis === 'x' ? 'Vertical (X)' : 'Horizontal (Y)',c.at,c.from,c.to,c.source?.w ?? '',c.source?.h ?? '',c.size]))]},
     ...budgetSheets(state)
   ]),filename(state.name) + ' - cortes.xlsx');
 }
@@ -2030,7 +2478,9 @@ if (recoverMatrizEdges(state.pieces)) {
   state.rotations = {};
   stay();
 }
-const ui = { tab:'parts',boardIndex:0,selected:null,showCuts:true,showOffcuts:false,includeCutOrder:false,filters:{},alternatives:[],alternative:0,offcutUndo:null,rearrangement:null };
+// Discard layouts saved before the cutting phases were enforced.
+if (state.plan?.boards.some(board => board.cuts.some(cut => !Number.isInteger(cut.phase)))) state.plan = null;
+const ui = { tab:'parts',boardIndex:0,selected:null,showCuts:true,stripsOnly:false,showOffcuts:false,includeCutOrder:false,filters:{},alternatives:[],alternative:0,offcutUndo:null,rearrangement:null };
 let toastTimer;
 
 function stay() {
@@ -2074,7 +2524,7 @@ function render() {
   const canvas = $('#diagram'), board = state.plan?.boards[ui.boardIndex];
   if (canvas && board) {
     const full = state.materials.find(material => material.id === board.material.id);
-    const hit = diagram(canvas,board,ui.selected,{showCuts:ui.showCuts,showOffcuts:ui.showOffcuts,frame:screenBoardFrame(board,full)});
+    const hit = diagram(canvas,board,ui.selected,{showCuts:ui.showCuts,showOffcuts:ui.showOffcuts,stripsOnly:ui.stripsOnly,frame:screenBoardFrame(board,full)});
     canvas.addEventListener('click',event => {
       const found = hit(event);
       if (found) { ui.selected = found; render(); }
@@ -2178,7 +2628,7 @@ function editPiece(current) {
       ['piece-width','Veta paralela al ancho de la pieza'],
       ['length','Fijar el largo de la pieza horizontal'],
       ['width','Fijar el largo de la pieza vertical']
-    ],p.grain),'wide') + '</div>' + note('Permitir giro deja que el optimizador pruebe las dos posiciones cuando la veta y la orientación lo permiten. Para solicitar un giro concreto, selecciona la pieza en el plano.') + taperInfo +
+    ],p.grain),'wide') + '</div>' + note('Una orientación fija de la pieza se respeta incluso en un tablero sin veta. Elige Automática y activa Permitir giro para que el optimizador pueda probar las dos posiciones cuando la veta lo permita.') + taperInfo +
     '<div class="fields">' + edgeKeys.map(k => field(labels[k],input(k,p.band[k],'list="edge-types" maxlength="60" placeholder="Sin canto"'))).join('') +
     '<datalist id="edge-types"><option value="Delgado"><option value="Grueso"></datalist></div>' +
     '<div class="fields">' + field('Ranurado',input('groove',p.groove,'maxlength="120"')) +
@@ -2431,7 +2881,13 @@ function setRearrangedBoards(id, boards, selectedKey = null) {
     if (format === 'half') rememberHalf(board,{length,width,price:price ?? null});
   }
   let next = 0;
-  state.plan.boards = state.plan.boards.map(board => board.material.id === id ? boards[next++] : board);
+  let remaining = previous.length;
+  state.plan.boards = state.plan.boards.flatMap(board => {
+    if (board.material.id !== id) return [board];
+    if (--remaining === 0) return boards.slice(next);
+    const replacement = boards[next++];
+    return replacement ? [replacement] : [];
+  });
   const board = selectedKey ? boards.find(b => b.pieces.some(p => p.key === selectedKey)) : boards[largestOffcut(boards)?.index ?? 0];
   ui.boardIndex = state.plan.boards.indexOf(board);
 }
@@ -2474,11 +2930,66 @@ async function rearrangeMaterial() {
   toast('Nuevo acomodo. Retazo mayor: ' + size(largestOffcut(before)) + ' → ' + size(largestOffcut(after)) + '.');
 }
 
+async function reduceMaterialBoards() {
+  const plan = state.plan;
+  const id = plan?.boards[ui.boardIndex]?.material.id;
+  const material = state.materials.find(board => board.id === id);
+  if (!material) return;
+  if (plan.missing.some(piece => piece.material === id)) {
+    toast('Completa las piezas pendientes de este material antes de reducir planchas.');
+    return;
+  }
+  const before = plan.boards.filter(board => board.material.id === id);
+  const full = before.filter(board => board.material.format !== 'half').length;
+  const equivalents = full + (before.length - full) / 2;
+  const limit = Math.min(Math.ceil(equivalents) - 1,material.stock ?? Infinity);
+  const pieces = includedPieces(state.pieces).filter(piece => piece.material === id);
+  const control = $('[data-act="reduce-boards"]');
+  if (!control || control.disabled) return;
+  control.disabled = true;
+  control.textContent = 'Buscando con menos planchas…';
+  const active = () => state.plan === plan && control.isConnected;
+  await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve,0)));
+  if (!active()) return;
+  try {
+    let after = await searchFewerBoards(material,pieces,state,state.rotations,limit,{active,timeMs:0});
+    if (!active()) return;
+    if (!after && full === before.length) {
+      const suggested = {length:material.length,width:material.width/2,price:halfBoardPrice(material.price)};
+      const half = material.half ?? suggested;
+      after = searchWithHalfSheet(material,pieces,state,state.rotations,limit,half);
+    }
+    if (!after) after = await searchFewerBoards(material,pieces,state,state.rotations,limit,{active});
+    if (!active()) return;
+    if (!after) {
+      toast('No se encontró un plano completo en ' + limit + ' planchas enteras con estas restricciones.');
+      return;
+    }
+    clearAlternatives();
+    setRearrangedBoards(id,after);
+    ui.offcutUndo = {id,boards:before};
+    ui.selected = null;
+    update();
+    $('[data-act="undo-offcut"]')?.focus();
+    toast('Consumo del material: ' + fmt(equivalents) + ' → ' + fmt(after.reduce((sum,b)=>sum+(b.material.format==='half'?.5:1),0)) + ' planchas.');
+  } finally {
+    if (control.isConnected) {
+      control.disabled = false;
+      control.textContent = 'Reducir planchas';
+    }
+  }
+}
+
 function undoRearrangement() {
   const previous = ui.offcutUndo;
   if (!state.plan || !previous) return;
   clearAlternatives();
   setRearrangedBoards(previous.id,previous.boards);
+  if (previous.halfPreference) {
+    const {material,format} = previous.halfPreference;
+    if (format === undefined) delete material.half;
+    else material.half = format;
+  }
   ui.selected = null;
   update();
   $('[data-act="rearrange-offcut"]')?.focus();
@@ -2511,35 +3022,94 @@ function openHalfBoard() {
   if (!board) return;
   const material=state.materials.find(m=>m.id===board.material.id);
   if (!material) return;
+  const before = state.plan.boards.filter(b=>b.material.id===material.id);
+  const index = before.indexOf(board);
   const preset = side => side==='length'
     ? {length:Math.round(material.length*50)/100,width:material.width}
     : {length:material.length,width:Math.round(material.width*50)/100};
-  const savedHalf = board.material.format === 'half' ? board.material : material.half;
-  const format = savedHalf ?? {...preset('width'),price:halfBoardPrice(material.price)};
-  const form=dialog('Media plancha',note('Confirma las medidas reales y el precio con tu proveedor. Se reacomodarán las piezas de este tablero respetando la veta, el disco y el refilado.') +
+  const shorterSide = material.length >= material.width ? 'width' : 'length';
+  const editing = board.material.format === 'half';
+  const saved = editing ? board.material : material.half;
+  const price = saved ? saved.price : halfBoardPrice(material.price);
+  let custom = saved ?? preset(shorterSide);
+  let automatic;
+
+  function planFor(half) {
+    const local = fitFormat(board,material,half);
+    const boards = local ? before.map((b,i)=>i===index ? local : b)
+      : fitExistingBoards(before.map((b,i)=>i===index ? {...b,material:stockForBoard({...material,half},'half')} : b),state,state.rotations);
+    return boards ? {boards,local:Boolean(local)} : null;
+  }
+
+  function findAutomatic() {
+    if (automatic !== undefined) return automatic;
+    const sides = [shorterSide,shorterSide === 'width' ? 'length' : 'width'];
+    const candidates = sides.map(side => {
+      const half = {...preset(side),price};
+      const plan = planFor(half);
+      return plan && {side,half,...plan};
+    }).filter(Boolean);
+    // Prefer keeping the current grouping. Within that group prefer a larger reusable retazo.
+    const area = candidate => {
+      const offcut = largestOffcut(candidate.boards);
+      return offcut ? offcut.w * offcut.h : 0;
+    };
+    candidates.sort((a,b)=>Number(b.local)-Number(a.local) || area(b)-area(a));
+    automatic = candidates[0] ?? null;
+    return automatic;
+  }
+
+  const choices = [['auto','Automático'],['width','Mitad del ancho'],['length','Mitad del largo'],['custom','Personalizado']];
+  const form=dialog('Media plancha',note('Automático prueba las dos mitades y respeta la veta, los giros, el disco y el refilado. Si hace falta, redistribuye piezas entre tableros del mismo material.') +
     '<div class="fields">' +
-    field('Medidas sugeridas',select('halfPreset',[['','Personalizadas'],['width','Mitad del ancho'],['length','Mitad del largo']],savedHalf ? '' : 'width') ,'wide') +
-    field('Largo (mm)',number('halfLength',format.length,'min="1" max="'+material.length+'" step="any" required')) +
-    field('Ancho (mm)',number('halfWidth',format.width,'min="1" max="'+material.width+'" step="any" required')) +
-    field('Precio de media plancha (S/)',number('halfPrice',format.price,'min="0" step="0.01" placeholder="Pendiente"'),'wide') + '</div>',
+    field('Formato',select('halfPreset',choices,editing ? 'custom' : 'auto'),'wide') +
+    field('Largo (mm)',number('halfLength',null,'min="1" max="'+material.length+'" step="any" required')) +
+    field('Ancho (mm)',number('halfWidth',null,'min="1" max="'+material.width+'" step="any" required')) +
+    field('Precio de media plancha (S/)',number('halfPrice',price,'min="0" step="0.01" placeholder="Pendiente"'),'wide') +
+    '</div><p class="muted small-text" id="halfChoice" aria-live="polite"></p>',
     values=>{
-      const half={length:n(values,'halfLength'),width:n(values,'halfWidth'),price:n(values,'halfPrice')};
+      const mode = get(values,'halfPreset');
+      const automaticPlan = mode === 'auto' ? findAutomatic() : null;
+      if (mode === 'auto' && !automaticPlan) throw new Error('No se encontró un acomodo en ninguna de las dos mitades. Confirma las medidas con tu proveedor o prueba Personalizado.');
+      const halfPrice = n(values,'halfPrice');
+      const half = automaticPlan ? {...automaticPlan.half,price:halfPrice}
+        : {length:n(values,'halfLength'),width:n(values,'halfWidth'),price:halfPrice};
       if (half.length*half.width >= material.length*material.width) throw new Error('La media plancha debe tener un formato menor que el tablero completo.');
-      const next=fitFormat(board,material,half);
-      if (!next) throw new Error('El optimizador no encontró un corte de guillotina para todas esas piezas en esta media plancha. Prueba la otra orientación o revisa el formato con tu proveedor.');
-      material.half=half;
-      rememberHalf(board,half);
-      replaceActiveBoard(next);
-      toast('Media plancha aplicada al plano y al presupuesto.');
+      const result = automaticPlan ?? planFor(half);
+      if (!result) throw new Error('Con estas medidas, la búsqueda no encontró un acomodo completo entre las planchas de este material. Prueba Automático o confirma las medidas con tu proveedor.');
+      const next = [...result.boards];
+      next[index] = {...next[index],material:{...next[index].material,price:halfPrice}};
+      const halfPreference = {material,format:material.half};
+      material.half = half;
+      clearAlternatives();
+      setRearrangedBoards(material.id,next);
+      ui.boardIndex = state.plan.boards.indexOf(next[index]);
+      ui.offcutUndo = {id:material.id,boards:before,halfPreference};
+      ui.selected = null;
+      update();
+      toast(result.local ? 'Media plancha aplicada al plano y al presupuesto.'
+        : 'Se redistribuyeron las piezas del material y se aplicó la media plancha.');
     },{submit:'Aplicar media plancha'});
-  form.elements.halfPreset.addEventListener('change',()=>{
-    const side=form.elements.halfPreset.value;
-    if (!side) return;
-    const {length,width}=preset(side);
-    form.elements.halfLength.value=length;
-    form.elements.halfWidth.value=width;
-    form.elements.halfPrice.value=halfBoardPrice(material.price) ?? '';
+  const {halfPreset,halfLength,halfWidth} = form.elements;
+  function updateFormat() {
+    const mode = halfPreset.value;
+    const auto = mode === 'auto' ? findAutomatic() : null;
+    const size = mode === 'auto' ? auto?.half : mode === 'custom' ? custom : preset(mode);
+    for (const [field,value] of [[halfLength,size?.length],[halfWidth,size?.width]]) {
+      field.value = value ?? '';
+      field.readOnly = mode !== 'custom';
+    }
+    form.querySelector('#halfChoice').textContent = mode !== 'auto' ? '' :
+      auto ? 'Formato elegido: ' + (auto.side === 'length' ? 'mitad del largo.' : 'mitad del ancho.') :
+        'Ninguna de las dos mitades dio un acomodo completo.';
+  }
+  halfPreset.addEventListener('change',updateFormat);
+  form.addEventListener('input',event=>{
+    if (halfPreset.value === 'custom' && (event.target === halfLength || event.target === halfWidth)) {
+      custom = {length:halfLength.value,width:halfWidth.value};
+    }
   });
+  updateFormat();
 }
 
 function rotate(pieceKey) {
@@ -2871,6 +3441,7 @@ function togglePieces(pieces, included) {
 }
 function filterFrom(input) {
   ui.filters[input.name] = input.value;
+  if (input.name === 'partSort') ui.filters.partDesc = false;
   const cursor = input.type === 'search' ? input.selectionStart : null;
   render();
   const next = $('#workspace [data-filter][name="' + input.name + '"]');
@@ -2883,7 +3454,7 @@ function editPartCell(target) {
   if (!piece) return;
   const key = target.dataset.partField;
   const edge = edgeKeys.includes(key);
-  const previous = edge ? piece.band[key] : piece[key];
+  const previous = edge ? compactEdge(piece.band[key]) : piece[key];
   const value = target.type === 'checkbox' ? target.checked : target.type === 'number' ? target.valueAsNumber : target.value.trim();
   let error = '';
   if (!target.validity.valid || (['code','name'].includes(key) && !value)) error = 'Revisa el valor de la pieza.';
@@ -2896,9 +3467,11 @@ function editPartCell(target) {
     toast(error);
     return;
   }
-  if (value === previous) return;
-  if (edge) piece.band[key] = value;
-  else piece[key] = value;
+  const next = edge ? compactEdge(value) : value;
+  if (edge) target.value = next;
+  if (next === previous) return;
+  if (edge) piece.band[key] = next;
+  else piece[key] = next;
   invalidate();
   stay();
   $('#projectSummary').innerHTML = renderProjectSummary(state);
@@ -2917,7 +3490,8 @@ const actions = {
     const f = ui.filters;
     f.partDesc = f.partSort === key && !f.partDesc;
     f.partSort = key; render();
-    $('[data-act="sort-parts"][data-id="' + key + '"]')?.focus();
+    const controls = [...document.querySelectorAll('[data-act="sort-parts"][data-id="' + key + '"]')];
+    controls.find(control => control.getClientRects().length)?.focus();
   },
   'delete-piece':key=>deletePiece(state.pieces.find(p=>p.id===key)),
   'clear-parts':()=>{ delete ui.filters.partQuery; delete ui.filters.partMaterial; delete ui.filters.partState; delete ui.filters.partSort; delete ui.filters.partDesc; render(); },
@@ -2944,6 +3518,12 @@ const actions = {
   'print-budget':() => printBudget(state),
   'quote-customer':openCustomerQuote,
   'rearrange-offcut':rearrangeMaterial,
+  'toggle-strips':()=>{
+    ui.stripsOnly = !ui.stripsOnly;
+    render();
+    $('[data-act="toggle-strips"]')?.focus();
+  },
+  'reduce-boards':reduceMaterialBoards,
   'undo-offcut':undoRearrangement,
   'half-board':openHalfBoard,
   'full-board':changeToFull,

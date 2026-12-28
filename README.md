@@ -1,4 +1,4 @@
-# OptimizerFooxIA v1.2.0
+# OptimizerFooxIA v1.3.0
 
 Herramienta gratuita de FooxIA para optimizar cortes de tableros de melamina y preparar presupuestos en soles.
 
@@ -48,11 +48,21 @@ En **Plano de corte**, elige un tablero y pulsa **Reacomodar**. El motor explora
 
 Cada búsqueda da prioridad a un retazo rectangular grande y también puede mostrar una distribución distinta con un retazo igual o menor. Compara sus medidas y usa **Deshacer reacomodo** para recuperar el plano anterior. Pulsa **Reacomodar** otra vez para buscar más variantes. Si la búsqueda no encuentra una distribución nueva, se conserva el plano actual.
 
+## Motor de corte por franjas
+
+Al pulsar **Optimizar cortes**, el motor compara el acomodo directo con búsquedas que agrupan piezas en franjas y prueban árboles de corte. En un árbol de corte, una pieza puede ampliar un bloque, iniciar otro bloque dentro de la franja, abrir una franja o pasar a otra plancha. El ancho de las franjas se puede ajustar durante la búsqueda y solo se fija al generar el plano. Se priorizan los resultados completos con menos planchas, respetando las fases, la veta, el disco y el refilado.
+
+Este enfoque se contrastó con la [documentación de PackingSolver](https://fontanf.github.io/packingsolver/internals/rectangleguillotine.html), que describe la búsqueda en árboles y la generación de franjas antes de distribuirlas en planchas.
+
+## Reducir planchas
+
+En **Plano de corte**, selecciona un tablero del material que quieres reducir y pulsa **Reducir planchas**. Si el plano usa solo planchas enteras, la búsqueda también prueba distribuir todas las piezas entre planchas enteras y una media plancha. Usa la media plancha configurada para el material o sugiere la mitad del ancho y del precio. Cuando ya hay una media plancha, **Reducir planchas** busca reducir a planchas enteras. La búsqueda extensa puede tardar hasta unos 32 segundos. Solo aplica el resultado si coloca todas las piezas con la veta, los giros, el disco y el refilado configurados. Usa **Deshacer reacomodo** para volver a los formatos anteriores.
+
 ## Media plancha
 
-En **Plano de corte**, elige un tablero y pulsa **Convertir a media plancha**. La primera sugerencia usa la mitad del precio del tablero completo. Puedes editar las medidas y el precio según tu proveedor. El programa reacomoda las mismas piezas y conserva el formato original si no encuentra un corte válido de guillotina.
+En **Plano de corte**, elige un tablero y pulsa **Convertir a media plancha**. **Automático** prueba la mitad del largo y la mitad del ancho. Elige un formato viable según la veta, el giro, el disco y el refilado. Para usar una medida diferente, selecciona **Personalizado**. El precio sugerido es la mitad del tablero completo y se puede editar. Si las piezas de ese tablero no caben juntas, el programa busca redistribuir las piezas entre los tableros del mismo material. Puedes recuperar el plano anterior con **Deshacer reacomodo**.
 
-Los cortes son de guillotina libre, con secuencia por tablero o retazo. Las guías y límites de cada máquina se revisan en el centro de corte.
+Cada plan empieza con cortes paralelos de borde a borde que separan franjas. La segunda fase subdivide las franjas con cortes transversales. La tercera permite ajustes finales paralelos a los primeros cortes. Usa **Ver franjas iniciales** para consultar solo la primera fase. Los planos anteriores guardados en el navegador se deben volver a optimizar para aplicar estas reglas.
 
 Marca **Mostrar sobrantes** para ver y añadir al PDF del plano las medidas de los retazos del tablero.
 
